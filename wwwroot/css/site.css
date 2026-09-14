@@ -3025,6 +3025,17 @@ body { margin-bottom: 0; font-family: 'Segoe UI', system-ui, -apple-system, sans
     }
 }
 
+/* Mobile + Tablet (<=1024px): show the full uploaded banner artwork instead of
+   cropping it — object-fit:cover on a fixed-height wrapper was cutting off text
+   baked into the right side of the image. contain preserves the aspect ratio and
+   lets the wrapper's own background (set above) show through as letterbox space. */
+@media (max-width: 1024px) {
+    .hero-slide-bg-img {
+        object-fit: contain;
+        object-position: center center;
+    }
+}
+
 
 /* =========================================================
    Manual Pages — Premium Documentation UI
