@@ -1,4 +1,5 @@
 @model ActivityIndexViewModel
+@inject Needis.Web.Services.Content.IRichContentService RichContentSvc
 @{
     var lang = Model.CurrentLanguage;
     string L(string? th, string? en) => lang == "th" ? (th ?? en ?? "") : (en ?? th ?? "");
@@ -151,9 +152,7 @@
                                 @if (!string.IsNullOrEmpty(L(feat.ShortDescriptionTH, feat.ShortDescriptionEN)))
                                 {
                                     <p class="text-muted small mb-3 flex-grow-1">
-                                        @(L(feat.ShortDescriptionTH, feat.ShortDescriptionEN) is { Length: > 100 } sd
-                                            ? sd[..100] + "…"
-                                            : L(feat.ShortDescriptionTH, feat.ShortDescriptionEN))
+                                        @RichContentSvc.ToPlainText(L(feat.ShortDescriptionTH, feat.ShortDescriptionEN), 100)
                                     </p>
                                 }
                                 <div class="d-flex align-items-center justify-content-between mt-auto">
@@ -247,9 +246,7 @@
                                 @if (!string.IsNullOrEmpty(L(act.ShortDescriptionTH, act.ShortDescriptionEN)))
                                 {
                                     <p class="small text-muted mb-2 flex-grow-1">
-                                        @(L(act.ShortDescriptionTH, act.ShortDescriptionEN) is { Length: > 80 } sd
-                                            ? sd[..80] + "…"
-                                            : L(act.ShortDescriptionTH, act.ShortDescriptionEN))
+                                        @RichContentSvc.ToPlainText(L(act.ShortDescriptionTH, act.ShortDescriptionEN), 80)
                                     </p>
                                 }
                                 <div class="d-flex align-items-center justify-content-between mt-auto">

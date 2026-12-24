@@ -1,0 +1,52 @@
+[
+  {
+    "name": "Activity saved",
+    "ok": true,
+    "detail": "5|<p>Short <strong>bold</strong> &amp; Tom &lt;3 RT352952</p><script>window.__xss=1</script>"
+  },
+  {
+    "name": "[en] Listing card shows clean text",
+    "ok": false,
+    "detail": "visible text lacks expected string"
+  },
+  {
+    "name": "[en] Listing card has no visible raw tags",
+    "ok": false,
+    "detail": "<p>"
+  },
+  {
+    "name": "[en] Script from content not executed",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "[en] Detail hero/subtitle has no visible raw tags",
+    "ok": false,
+    "detail": "<p>"
+  },
+  {
+    "name": "[th] Listing card shows clean text",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "[th] Listing card has no visible raw tags",
+    "ok": false,
+    "detail": "<p>"
+  },
+  {
+    "name": "[th] Script from content not executed",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "[th] Detail hero/subtitle has no visible raw tags",
+    "ok": false,
+    "detail": "<p>"
+  },
+  {
+    "name": "Home page shows no visible raw tags",
+    "ok": true,
+    "detail": ""
+  }
+]

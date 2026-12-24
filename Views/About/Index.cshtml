@@ -370,7 +370,7 @@
                     var staffPos   = lang == "th" ? staff.PositionTH  : staff.PositionEN;
                     var staffBio   = lang == "th" ? staff.BiographyTH : staff.BiographyEN;
                     var bioExcerpt = staffBio is { Length: > 0 }
-                        ? (staffBio.Length > 100 ? staffBio[..100].TrimEnd() + "…" : staffBio)
+                        ? RichContentSvc.ToPlainText(staffBio, 100)
                         : null;
                     var canViewDetail = FF.StaffProfileDetailEnabled && staff.ShowDetailPage && !string.IsNullOrEmpty(staff.Slug);
                     <div class="col-6 col-md-4 col-lg-3 reveal @sDelay">

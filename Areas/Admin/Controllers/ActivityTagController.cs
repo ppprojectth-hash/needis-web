@@ -60,6 +60,7 @@ public class ActivityTagController : Controller
     // ── Create ───────────────────────────────────────────────────────────────
 
     [HttpGet]
+    [RequirePermission("Activity.Edit")]
     public IActionResult Create()
     {
         ViewData["Title"] = "Create Activity Tag";
@@ -67,6 +68,7 @@ public class ActivityTagController : Controller
     }
 
     [HttpPost, ValidateAntiForgeryToken]
+    [RequirePermission("Activity.Edit")]
     public async Task<IActionResult> Create(ActivityTagViewModel vm)
     {
         ViewData["Title"] = "Create Activity Tag";
@@ -105,6 +107,7 @@ public class ActivityTagController : Controller
     // ── Edit ─────────────────────────────────────────────────────────────────
 
     [HttpGet]
+    [RequirePermission("Activity.Edit")]
     public async Task<IActionResult> Edit(int id)
     {
         ViewData["Title"] = "Edit Activity Tag";
@@ -127,6 +130,7 @@ public class ActivityTagController : Controller
     }
 
     [HttpPost, ValidateAntiForgeryToken]
+    [RequirePermission("Activity.Edit")]
     public async Task<IActionResult> Edit(int id, ActivityTagViewModel vm)
     {
         ViewData["Title"] = "Edit Activity Tag";
@@ -165,6 +169,7 @@ public class ActivityTagController : Controller
     // ── Delete ───────────────────────────────────────────────────────────────
 
     [HttpPost, ValidateAntiForgeryToken]
+    [RequirePermission("Activity.Edit")]
     public async Task<IActionResult> Delete(int id)
     {
         var entity = await _db.ActivityTags.FindAsync(id);

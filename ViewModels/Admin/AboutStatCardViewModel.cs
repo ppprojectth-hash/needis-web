@@ -24,6 +24,7 @@ public class AboutStatCardViewModel
     [Required, MaxLength(100)]
     public string SourceType { get; set; } = "Manual";
 
+    [Range(0, 999_999_999, ErrorMessage = "Manual Value must be a whole number between 0 and 999,999,999.")]
     public int? ManualValue { get; set; }
 
     [MaxLength(50)]

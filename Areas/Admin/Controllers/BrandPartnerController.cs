@@ -45,6 +45,7 @@ public class BrandPartnerController : Controller
     }
 
     [HttpGet]
+    [RequirePermission("About.Edit")]
     public IActionResult Create()
     {
         ViewData["Title"] = "Add Brand Partner";
@@ -52,6 +53,7 @@ public class BrandPartnerController : Controller
     }
 
     [HttpPost, ValidateAntiForgeryToken]
+    [RequirePermission("About.Edit")]
     public async Task<IActionResult> Create(BrandPartnerViewModel vm)
     {
         ViewData["Title"] = "Add Brand Partner";
@@ -85,6 +87,7 @@ public class BrandPartnerController : Controller
     }
 
     [HttpGet]
+    [RequirePermission("About.Edit")]
     public async Task<IActionResult> Edit(int id)
     {
         ViewData["Title"] = "Edit Brand Partner";
@@ -107,6 +110,7 @@ public class BrandPartnerController : Controller
     }
 
     [HttpPost, ValidateAntiForgeryToken]
+    [RequirePermission("About.Edit")]
     public async Task<IActionResult> Edit(int id, BrandPartnerViewModel vm)
     {
         ViewData["Title"] = "Edit Brand Partner";
@@ -138,6 +142,7 @@ public class BrandPartnerController : Controller
     }
 
     [HttpPost, ValidateAntiForgeryToken]
+    [RequirePermission("About.Edit")]
     public async Task<IActionResult> Delete(int id)
     {
         var entity = await _db.BrandPartners.FindAsync(id);

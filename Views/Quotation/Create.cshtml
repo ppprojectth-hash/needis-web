@@ -1,4 +1,5 @@
 @model QuotationRequestFormViewModel
+@inject Needis.Web.Services.Content.IRichContentService RichContentSvc
 @{
     var lang    = Model.CurrentLanguage;
     var product = Model.Product;
@@ -96,7 +97,7 @@
                 {
                     @* Service Summary *@
                     var svcName = L(svc.ServiceNameTH, svc.ServiceNameEN);
-                    var svcDesc = L(svc.ShortDescriptionTH, svc.ShortDescriptionEN);
+                    var svcDesc = RichContentSvc.ToPlainText(L(svc.ShortDescriptionTH, svc.ShortDescriptionEN));
 
                     <div class="card border-0 shadow-sm rounded-3 mb-4">
                         @if (!string.IsNullOrEmpty(svc.CoverImageUrl))

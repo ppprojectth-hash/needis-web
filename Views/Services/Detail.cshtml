@@ -7,7 +7,7 @@
     var svc        = Model.Service;
     var bannerUrl  = svc.BannerImageUrl ?? svc.CoverImageUrl;
     var heroTitle  = L(svc.DetailTitleTH,    svc.DetailTitleEN)    is { Length: > 0 } dt ? dt : L(svc.ServiceNameTH, svc.ServiceNameEN);
-    var heroSubtitle = L(svc.DetailSubtitleTH, svc.DetailSubtitleEN) is { Length: > 0 } ds ? ds : L(svc.ShortDescriptionTH, svc.ShortDescriptionEN);
+    var heroSubtitle = L(svc.DetailSubtitleTH, svc.DetailSubtitleEN) is { Length: > 0 } ds ? ds : RichContentSvc.ToPlainText(L(svc.ShortDescriptionTH, svc.ShortDescriptionEN));
     var fullDesc   = L(svc.FullDescriptionTH, svc.FullDescriptionEN);
     var shortDesc  = L(svc.ShortDescriptionTH, svc.ShortDescriptionEN);
 

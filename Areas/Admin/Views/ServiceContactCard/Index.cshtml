@@ -22,7 +22,7 @@
     </ol>
 </nav>
 
-<div class="d-flex align-items-center justify-content-between mb-3">
+<div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
     <h6 class="text-muted mb-0">Contact cards for <strong>@(svc?.ServiceNameEN ?? "—")</strong></h6>
     <a asp-action="Create" asp-route-serviceId="@svc?.Id" class="btn btn-sm btn-primary">
         <i class="bi bi-plus-lg me-1"></i>Add Card

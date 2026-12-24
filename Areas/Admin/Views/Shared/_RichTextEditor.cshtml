@@ -25,7 +25,7 @@
          data-target="#@id"
          data-placeholder="@placeholder"
          style="min-height:@(minHeight)px"></div>
-    <textarea name="@Model.FieldName" id="@id" class="d-none">@Model.Value</textarea>
+    <textarea name="@Model.FieldName" id="@id" class="d-none">@Needis.Web.Services.Content.RichTextStorage.Sanitize(Model.Value)</textarea>
 </div>
 <div class="wysiwyg-help">
     @(isTh

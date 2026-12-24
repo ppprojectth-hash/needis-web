@@ -235,7 +235,7 @@
                         @foreach (var log in Model.LatestLogs)
                         {
                             <tr>
-                                <td class="text-nowrap text-muted">@log.AccessedAt.ToString("MM-dd HH:mm:ss")</td>
+                                <td class="text-nowrap text-muted">@Needis.Web.Helpers.BangkokTimeHelper.ToBangkok(log.AccessedAt).ToString("MM-dd HH:mm:ss")</td>
                                 <td>
                                     @if (!string.IsNullOrEmpty(log.PageName))
                                     {

@@ -1,0 +1,46 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TestRun id="182105da-3630-4cac-bb2e-2a453d7aab39" name="Natcha@PC-211281116100 2026-12-23 16:09:46" runUser="PC-211281116100\Natcha" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
+  <Times creation="2026-12-23T16:09:46.9529485+07:00" queuing="2026-12-23T16:09:46.9529490+07:00" start="2026-12-23T16:07:17.7329968+07:00" finish="2026-12-23T16:11:20.3097724+07:00" />
+  <TestSettings name="default" id="4fd92a10-ecf1-405b-937e-10a45b4c1f06">
+    <Deployment runDeploymentRoot="Natcha_PC-211281116100_2026-12-23_16_09_46" />
+  </TestSettings>
+  <Results>
+    <UnitTestResult executionId="d84b6a20-35c2-4c6c-a9a1-59eb5d29dd67" testId="2cb34c46-7f95-2ed0-fe7d-6cea0883f99a" testName="Needis.Web.Tests.ProductDeleteTests.Deleting_an_unreferenced_product_removes_it" computerName="PC-211281116100" duration="00:00:16.8162935" startTime="2026-12-23T16:09:46.8427765+07:00" endTime="2026-12-23T16:09:46.8428943+07:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="d84b6a20-35c2-4c6c-a9a1-59eb5d29dd67" />
+    <UnitTestResult executionId="2587a828-261b-4abb-8094-d1fdadc9fe93" testId="a263f062-47d1-fc14-c426-e8173fea465f" testName="Needis.Web.Tests.ProductDeleteTests.Deleting_a_product_referenced_by_quotation_history_deactivates_it_instead_of_throwing" computerName="PC-211281116100" duration="00:00:10.3817067" startTime="2026-12-23T16:11:20.0019640+07:00" endTime="2026-12-23T16:11:20.0019645+07:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="2587a828-261b-4abb-8094-d1fdadc9fe93" />
+    <UnitTestResult executionId="a34d81e0-e9db-4e90-ba77-ba80b24a6688" testId="0ef0cf02-01b4-fca4-931c-8f0ba36c8d42" testName="Needis.Web.Tests.SiteTextConcurrencyTests.Concurrent_create_of_same_key_yields_one_row_and_no_exception" computerName="PC-211281116100" duration="00:00:29.4093170" startTime="2026-12-23T16:10:04.8320448+07:00" endTime="2026-12-23T16:10:04.8320452+07:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="a34d81e0-e9db-4e90-ba77-ba80b24a6688" />
+  </Results>
+  <TestDefinitions>
+    <UnitTest name="Needis.Web.Tests.ProductDeleteTests.Deleting_an_unreferenced_product_removes_it" storage="c:\users\natcha\appdata\local\temp\claude\s\287262922205\scratchpad\bin\debug\net10.0\needis.web.tests.dll" id="2cb34c46-7f95-2ed0-fe7d-6cea0883f99a">
+      <Execution id="d84b6a20-35c2-4c6c-a9a1-59eb5d29dd67" />
+      <TestMethod codeBase="C:\Users\Natcha\AppData\Local\Temp\claude\s\287262922205\scratchpad\bin\Debug\net10.0\Needis.Web.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Needis.Web.Tests.ProductDeleteTests" name="Deleting_an_unreferenced_product_removes_it" />
+    </UnitTest>
+    <UnitTest name="Needis.Web.Tests.SiteTextConcurrencyTests.Concurrent_create_of_same_key_yields_one_row_and_no_exception" storage="c:\users\natcha\appdata\local\temp\claude\s\287262922205\scratchpad\bin\debug\net10.0\needis.web.tests.dll" id="0ef0cf02-01b4-fca4-931c-8f0ba36c8d42">
+      <Execution id="a34d81e0-e9db-4e90-ba77-ba80b24a6688" />
+      <TestMethod codeBase="C:\Users\Natcha\AppData\Local\Temp\claude\s\287262922205\scratchpad\bin\Debug\net10.0\Needis.Web.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Needis.Web.Tests.SiteTextConcurrencyTests" name="Concurrent_create_of_same_key_yields_one_row_and_no_exception" />
+    </UnitTest>
+    <UnitTest name="Needis.Web.Tests.ProductDeleteTests.Deleting_a_product_referenced_by_quotation_history_deactivates_it_instead_of_throwing" storage="c:\users\natcha\appdata\local\temp\claude\s\287262922205\scratchpad\bin\debug\net10.0\needis.web.tests.dll" id="a263f062-47d1-fc14-c426-e8173fea465f">
+      <Execution id="2587a828-261b-4abb-8094-d1fdadc9fe93" />
+      <TestMethod codeBase="C:\Users\Natcha\AppData\Local\Temp\claude\s\287262922205\scratchpad\bin\Debug\net10.0\Needis.Web.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Needis.Web.Tests.ProductDeleteTests" name="Deleting_a_product_referenced_by_quotation_history_deactivates_it_instead_of_throwing" />
+    </UnitTest>
+  </TestDefinitions>
+  <TestEntries>
+    <TestEntry testId="2cb34c46-7f95-2ed0-fe7d-6cea0883f99a" executionId="d84b6a20-35c2-4c6c-a9a1-59eb5d29dd67" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="a263f062-47d1-fc14-c426-e8173fea465f" executionId="2587a828-261b-4abb-8094-d1fdadc9fe93" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="0ef0cf02-01b4-fca4-931c-8f0ba36c8d42" executionId="a34d81e0-e9db-4e90-ba77-ba80b24a6688" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+  </TestEntries>
+  <TestLists>
+    <TestList name="Results Not in a List" id="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestList name="All Loaded Results" id="19431567-8539-422a-85d7-44ee4e166bda" />
+  </TestLists>
+  <ResultSummary outcome="Completed">
+    <Counters total="3" executed="3" passed="3" failed="0" error="0" timeout="0" aborted="0" inconclusive="0" passedButRunAborted="0" notRunnable="0" notExecuted="0" disconnected="0" warning="0" completed="0" inProgress="0" pending="0" />
+    <Output>
+      <StdOut>[xUnit.net 00:00:00.04] xUnit.net VSTest Adapter v2.8.2+699d445a1a (64-bit .NET 10.0.16)&#xD;
+[xUnit.net 00:00:01.04]   Discovering: Needis.Web.Tests&#xD;
+[xUnit.net 00:00:03.02]   Discovered:  Needis.Web.Tests&#xD;
+[xUnit.net 00:00:03.04]   Starting:    Needis.Web.Tests&#xD;
+[xUnit.net 00:03:54.35]   Finished:    Needis.Web.Tests&#xD;
+</StdOut>
+    </Output>
+  </ResultSummary>
+</TestRun>

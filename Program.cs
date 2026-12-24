@@ -86,32 +86,10 @@ builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationSc
     });
 
 // Register authorization policies for every permission key
-string[] permissionKeys =
-[
-    "Dashboard.View",
-    "AdminUser.View", "AdminUser.Create", "AdminUser.Edit", "AdminUser.Delete",
-    "Role.View", "Role.Edit",
-    "SiteSetting.View", "SiteSetting.Edit",
-    "Banner.View", "Banner.Create", "Banner.Edit", "Banner.Delete",
-    "Category.View", "Category.Create", "Category.Edit", "Category.Delete",
-    "Product.View", "Product.Create", "Product.Edit", "Product.Delete",
-    "About.View", "About.Edit",
-    "Service.View", "Service.Edit",
-    "Activity.View", "Activity.Edit",
-    "Quotation.View", "Quotation.Edit",
-    "ContactMessage.View", "ContactMessage.Edit",
-    "UsageStatistic.View",
-    "EmailLog.View",
-    "Media.View", "Media.Upload", "Media.Edit", "Media.Delete",
-    "Seo.View", "Seo.Edit",
-    "Manual.View",
-    "HomePopup.View", "HomePopup.Create", "HomePopup.Edit", "HomePopup.Delete",
-    "SiteText.View", "SiteText.Edit",
-];
 
 builder.Services.AddAuthorization(options =>
 {
-    foreach (var key in permissionKeys)
+    foreach (var key in PermissionCatalog.AllKeys)
     {
         var capturedKey = key;
         options.AddPolicy($"Permission:{capturedKey}",
@@ -136,7 +114,19 @@ if (!app.Environment.IsDevelopment())
 }
 
 app.UseHttpsRedirection();
-app.UseStaticFiles();
+app.UseStaticFiles(new StaticFileOptions
+{
+    // Defence in depth for admin-uploaded files: never let browsers sniff a different type, and run any
+    // SVG opened directly in a sandbox with no script (BUG-003).
+    OnPrepareResponse = ctx =>
+    {
+        if (!ctx.Context.Request.Path.StartsWithSegments("/uploads")) return;
+        var h = ctx.Context.Response.Headers;
+        h["X-Content-Type-Options"] = "nosniff";
+        if (ctx.File.Name.EndsWith(".svg", StringComparison.OrdinalIgnoreCase))
+            h["Content-Security-Policy"] = "default-src 'none'; style-src 'unsafe-inline'; img-src data:; sandbox";
+    }
+});
 app.UseRouting();
 app.UseMiddleware<SeoRedirectMiddleware>();
 app.UseAuthentication();
@@ -170,3 +160,4 @@ app.MapControllerRoute(
     .WithStaticAssets();
 
 app.Run();
+public partial class Program { }

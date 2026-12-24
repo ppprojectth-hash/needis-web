@@ -83,7 +83,7 @@
                 <div class="col-md-6">
                     <label class="form-label fw-medium">Cover Image</label>
                     <div id="activityCoverImagePreviewWrap" class="admin-upload-preview-frame mb-1 @(string.IsNullOrEmpty(Model.ExistingCoverImageUrl) ? "d-none" : "")">
-                        <img id="activityCoverImagePreview" src="@(Model.ExistingCoverImageUrl ?? "#")" alt="Preview" class="admin-image-preview" />
+                        <img id="activityCoverImagePreview" src="@(Model.ExistingCoverImageUrl ?? "data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==")" alt="Preview" class="admin-image-preview" />
                     </div>
                     @if (!string.IsNullOrEmpty(Model.ExistingCoverImageUrl))
                     {
@@ -99,7 +99,7 @@
                 <div class="col-md-6">
                     <label class="form-label fw-medium">Banner Image</label>
                     <div id="activityBannerImagePreviewWrap" class="admin-upload-preview-frame mb-1 @(string.IsNullOrEmpty(Model.ExistingBannerImageUrl) ? "d-none" : "")">
-                        <img id="activityBannerImagePreview" src="@(Model.ExistingBannerImageUrl ?? "#")" alt="Preview" class="admin-image-preview" />
+                        <img id="activityBannerImagePreview" src="@(Model.ExistingBannerImageUrl ?? "data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==")" alt="Preview" class="admin-image-preview" />
                     </div>
                     @if (!string.IsNullOrEmpty(Model.ExistingBannerImageUrl))
                     {

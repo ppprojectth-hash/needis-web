@@ -108,7 +108,7 @@
                 </div>
                 <div class="card-body px-4 pb-4 pt-3">
                     <div id="categoryImagePreviewWrap" class="admin-upload-preview-frame mb-1 @(string.IsNullOrEmpty(Model.ImageUrl) ? "d-none" : "")">
-                        <img id="categoryImagePreview" src="@(Model.ImageUrl ?? "#")" alt="Preview" class="admin-image-preview" />
+                        <img id="categoryImagePreview" src="@(Model.ImageUrl ?? "data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==")" alt="Preview" class="admin-image-preview" />
                     </div>
                     @if (!string.IsNullOrEmpty(Model.ImageUrl))
                     {

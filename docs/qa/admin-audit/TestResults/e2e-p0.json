@@ -1,0 +1,127 @@
+[
+  {
+    "name": "SuperAdmin login lands on admin home",
+    "ok": true,
+    "detail": "http://127.0.0.1:5298/Admin"
+  },
+  {
+    "name": "Create role redirects to permission page",
+    "ok": true,
+    "detail": "http://127.0.0.1:5298/Admin/AdminRole/Permissions/11"
+  },
+  {
+    "name": "Duplicate role key rejected",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "Permissions saved message",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "Permissions persist after refresh",
+    "ok": true,
+    "detail": "Banner.View,Dashboard.View,Product.View"
+  },
+  {
+    "name": "Select All ticks every box",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "Clear All unticks every box",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "User without role is rejected",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "User created with new role",
+    "ok": true,
+    "detail": "http://127.0.0.1:5298/Admin/AdminUser"
+  },
+  {
+    "name": "Menu shows only granted items (Product Sales needs its own ProductSale.View)",
+    "ok": true,
+    "detail": "Dashboard|Home Banners|Products"
+  },
+  {
+    "name": "Allowed page opens (Products)",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "Users page denied",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "Roles page denied",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "Product create form denied (no Product.Create)",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "About page denied",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "Footer contact denied",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "Direct POST to forbidden endpoint is blocked",
+    "ok": true,
+    "detail": "200 http://127.0.0.1:5298/Admin/Account/AccessDenied?ReturnUrl=%2FAdmin%2FAboutHistory%2FDelete%2F1"
+  },
+  {
+    "name": "Live session gets new permission without re-login",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "Revocation applies to live session immediately",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "Logout returns to login",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "Re-login keeps same permissions",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "Deactivated user loses live session access",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "Clone copies permissions",
+    "ok": true,
+    "detail": "Banner.View,Dashboard.View,Product.View"
+  },
+  {
+    "name": "Role in use cannot be deleted",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "Unused custom role deleted",
+    "ok": true,
+    "detail": ""
+  }
+]

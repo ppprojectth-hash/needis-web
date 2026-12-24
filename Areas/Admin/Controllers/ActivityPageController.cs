@@ -43,6 +43,7 @@ public class ActivityPageController : Controller
     // ── Create ───────────────────────────────────────────────────────────────
 
     [HttpGet]
+    [RequirePermission("Activity.Edit")]
     public IActionResult Create()
     {
         ViewData["Title"] = "Create Activity Page Setting";
@@ -50,6 +51,7 @@ public class ActivityPageController : Controller
     }
 
     [HttpPost, ValidateAntiForgeryToken]
+    [RequirePermission("Activity.Edit")]
     public async Task<IActionResult> Create(ActivityPageViewModel vm)
     {
         ViewData["Title"] = "Create Activity Page Setting";
@@ -97,6 +99,7 @@ public class ActivityPageController : Controller
     // ── Edit ─────────────────────────────────────────────────────────────────
 
     [HttpGet]
+    [RequirePermission("Activity.Edit")]
     public async Task<IActionResult> Edit(int id)
     {
         ViewData["Title"] = "Edit Activity Page Setting";
@@ -122,6 +125,7 @@ public class ActivityPageController : Controller
     }
 
     [HttpPost, ValidateAntiForgeryToken]
+    [RequirePermission("Activity.Edit")]
     public async Task<IActionResult> Edit(int id, ActivityPageViewModel vm)
     {
         ViewData["Title"] = "Edit Activity Page Setting";
@@ -167,6 +171,7 @@ public class ActivityPageController : Controller
     // ── Delete ───────────────────────────────────────────────────────────────
 
     [HttpPost, ValidateAntiForgeryToken]
+    [RequirePermission("Activity.Edit")]
     public async Task<IActionResult> Delete(int id)
     {
         var entity = await _db.ActivityPages.FindAsync(id);

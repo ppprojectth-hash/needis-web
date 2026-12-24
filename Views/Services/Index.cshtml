@@ -1,4 +1,5 @@
 @model ServicesIndexViewModel
+@inject Needis.Web.Services.Content.IRichContentService RichContentSvc
 @{
     var lang = Model.CurrentLanguage;
     string L(string? th, string? en) => lang == "th" ? (th ?? en ?? "") : (en ?? th ?? "");
@@ -88,9 +89,9 @@
                                 @if (!string.IsNullOrEmpty(L(svc.ShortDescriptionTH, svc.ShortDescriptionEN)))
                                 {
                                     <p class="text-muted small mb-3 flex-grow-1">
-                                        @(L(svc.ShortDescriptionTH, svc.ShortDescriptionEN) is { Length: > 120 } sd
+                                        @(RichContentSvc.ToPlainText(L(svc.ShortDescriptionTH, svc.ShortDescriptionEN)) is { Length: > 120 } sd
                                             ? sd[..120] + "…"
-                                            : L(svc.ShortDescriptionTH, svc.ShortDescriptionEN))
+                                            : RichContentSvc.ToPlainText(L(svc.ShortDescriptionTH, svc.ShortDescriptionEN)))
                                     </p>
                                 }
                                 <a asp-controller="Services" asp-action="Detail"
@@ -151,9 +152,9 @@
                                 @if (!string.IsNullOrEmpty(L(svc.ShortDescriptionTH, svc.ShortDescriptionEN)))
                                 {
                                     <p class="small text-muted mb-3 flex-grow-1">
-                                        @(L(svc.ShortDescriptionTH, svc.ShortDescriptionEN) is { Length: > 80 } sd
+                                        @(RichContentSvc.ToPlainText(L(svc.ShortDescriptionTH, svc.ShortDescriptionEN)) is { Length: > 80 } sd
                                             ? sd[..80] + "…"
-                                            : L(svc.ShortDescriptionTH, svc.ShortDescriptionEN))
+                                            : RichContentSvc.ToPlainText(L(svc.ShortDescriptionTH, svc.ShortDescriptionEN)))
                                     </p>
                                 }
                                 <a asp-controller="Services" asp-action="Detail"

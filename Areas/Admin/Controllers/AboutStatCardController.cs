@@ -41,6 +41,7 @@ public class AboutStatCardController : Controller
     }
 
     [HttpGet]
+    [RequirePermission("About.Edit")]
     public IActionResult Create()
     {
         ViewData["Title"]          = "Add Stat Card";
@@ -49,6 +50,7 @@ public class AboutStatCardController : Controller
     }
 
     [HttpPost, ValidateAntiForgeryToken]
+    [RequirePermission("About.Edit")]
     public async Task<IActionResult> Create(AboutStatCardViewModel vm)
     {
         ViewData["Title"]        = "Add Stat Card";
@@ -56,6 +58,10 @@ public class AboutStatCardController : Controller
 
         if (!ValidSourceTypes.Contains(vm.SourceType))
             ModelState.AddModelError(nameof(vm.SourceType), "Invalid source type.");
+        if (vm.SourceType != "Manual" && vm.ManualValue.HasValue)
+            ModelState.AddModelError(nameof(vm.ManualValue),
+                "Manual Value is only used when Value mode is Manual. This card is calculated automatically (" + vm.SourceType +
+                "); clear the value, or change Value mode to Manual.");
 
         if (!ModelState.IsValid)
             return View(vm);
@@ -91,6 +97,7 @@ public class AboutStatCardController : Controller
     }
 
     [HttpGet]
+    [RequirePermission("About.Edit")]
     public async Task<IActionResult> Edit(int id)
     {
         ViewData["Title"]        = "Edit Stat Card";
@@ -120,6 +127,7 @@ public class AboutStatCardController : Controller
     }
 
     [HttpPost, ValidateAntiForgeryToken]
+    [RequirePermission("About.Edit")]
     public async Task<IActionResult> Edit(int id, AboutStatCardViewModel vm)
     {
         ViewData["Title"]        = "Edit Stat Card";
@@ -127,6 +135,10 @@ public class AboutStatCardController : Controller
 
         if (!ValidSourceTypes.Contains(vm.SourceType))
             ModelState.AddModelError(nameof(vm.SourceType), "Invalid source type.");
+        if (vm.SourceType != "Manual" && vm.ManualValue.HasValue)
+            ModelState.AddModelError(nameof(vm.ManualValue),
+                "Manual Value is only used when Value mode is Manual. This card is calculated automatically (" + vm.SourceType +
+                "); clear the value, or change Value mode to Manual.");
 
         if (!ModelState.IsValid)
             return View(vm);
@@ -162,6 +174,7 @@ public class AboutStatCardController : Controller
     }
 
     [HttpPost, ValidateAntiForgeryToken]
+    [RequirePermission("About.Edit")]
     public async Task<IActionResult> Delete(int id)
     {
         var entity = await _db.AboutStatCards.FindAsync(id);

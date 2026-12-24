@@ -178,7 +178,7 @@
                         <label asp-for="ImageFile" class="form-label fw-medium">Profile Photo</label>
                         <div class="mb-1 @(string.IsNullOrEmpty(Model.ExistingImageUrl) ? "d-none" : "")" id="staffPhotoPreviewWrap">
                             <div class="staff-photo-frame" style="width:80px;height:80px">
-                                <img id="staffPhotoPreview" src="@(Model.ExistingImageUrl ?? "#")" alt="Preview" />
+                                <img id="staffPhotoPreview" src="@(Model.ExistingImageUrl ?? "data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==")" alt="Preview" />
                             </div>
                         </div>
                         @if (!string.IsNullOrEmpty(Model.ExistingImageUrl))

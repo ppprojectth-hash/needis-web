@@ -19,7 +19,7 @@
 @if (await PermSvc.HasPermissionAsync(User, "Banner.View") ||
      (FF.HomePopupEnabled && await PermSvc.HasPermissionAsync(User, "HomePopup.View")) ||
      await PermSvc.HasPermissionAsync(User, "Category.View") ||
-     await PermSvc.HasPermissionAsync(User, "Product.View"))
+     await PermSvc.HasPermissionAsync(User, "Product.View") || await PermSvc.HasPermissionAsync(User, "ProductSale.View"))
 {
     <div class="sidebar-section">Content</div>
     <nav class="sidebar-nav nav flex-column gap-1 mb-2">
@@ -51,6 +51,13 @@
                 <i class="bi bi-box-seam"></i> Products
             </a>
         }
+        @if (await PermSvc.HasPermissionAsync(User, "ProductSale.View"))
+        {
+            <a class="nav-link @Active("ProductSale")"
+               asp-area="Admin" asp-controller="ProductSale" asp-action="Index">
+                <i class="bi bi-receipt"></i> Product Sales
+            </a>
+        }
     </nav>
 }
 
@@ -77,10 +84,6 @@
         <a class="nav-link @Active("StaffProfile")"
            asp-area="Admin" asp-controller="StaffProfile" asp-action="Index">
             <i class="bi bi-person-badge"></i> Staff Profiles
-        </a>
-        <a class="nav-link @Active("ProductSale")"
-           asp-area="Admin" asp-controller="ProductSale" asp-action="Index">
-            <i class="bi bi-receipt"></i> Product Sales
         </a>
     </nav>
 }
@@ -203,6 +206,7 @@
 }
 
 @if (await PermSvc.HasPermissionAsync(User, "SiteSetting.View") ||
+     await PermSvc.HasPermissionAsync(User, "FooterContact.View") ||
      await PermSvc.HasPermissionAsync(User, "UsageStatistic.View") ||
      await PermSvc.HasPermissionAsync(User, "AdminUser.View") ||
      await PermSvc.HasPermissionAsync(User, "Role.View"))
@@ -215,6 +219,9 @@
                asp-area="Admin" asp-controller="SiteSetting" asp-action="Index">
                 <i class="bi bi-gear"></i> Site Settings
             </a>
+        }
+        @if (await PermSvc.HasPermissionAsync(User, "FooterContact.View"))
+        {
             <a class="nav-link @Active("FooterContact")"
                asp-area="Admin" asp-controller="FooterContact" asp-action="Index">
                 <i class="bi bi-telephone"></i> Footer Contact

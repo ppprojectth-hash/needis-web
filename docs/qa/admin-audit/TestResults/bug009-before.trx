@@ -1,0 +1,109 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TestRun id="c141fa70-be2f-4f8f-874f-9f082a5206a1" name="Natcha@PC-211281116100 2026-12-23 09:05:18" runUser="PC-211281116100\Natcha" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
+  <Times creation="2026-12-23T09:05:18.3947904+07:00" queuing="2026-12-23T09:05:18.3947910+07:00" start="2026-12-23T09:03:58.8467185+07:00" finish="2026-12-23T09:06:02.3940824+07:00" />
+  <TestSettings name="default" id="21390fd4-0830-4b22-bea4-b376ac580b70">
+    <Deployment runDeploymentRoot="Natcha_PC-211281116100_2026-12-23_09_05_18" />
+  </TestSettings>
+  <Results>
+    <UnitTestResult executionId="4486f2f6-ce8e-4d44-82ee-c495b1e2972e" testId="a263f062-47d1-fc14-c426-e8173fea465f" testName="Needis.Web.Tests.ProductDeleteTests.Deleting_a_product_referenced_by_quotation_history_deactivates_it_instead_of_throwing" computerName="PC-211281116100" duration="00:00:05.5738593" startTime="2026-12-23T09:06:02.1952736+07:00" endTime="2026-12-23T09:06:02.1952739+07:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="4486f2f6-ce8e-4d44-82ee-c495b1e2972e">
+      <Output>
+        <ErrorInfo>
+          <Message>Microsoft.EntityFrameworkCore.DbUpdateException : An error occurred while saving the entity changes. See the inner exception for details.&#xD;
+---- Npgsql.PostgresException : 23503: update or delete on table "Products" violates foreign key constraint "FK_QuotationCartItems_Products_ProductId" on table "QuotationCartItems"&#xD;
+&#xD;
+DETAIL: Detail redacted as it may contain sensitive data. Specify 'Include Error Detail' in the connection string to include this information.</Message>
+          <StackTrace>   at Microsoft.EntityFrameworkCore.Update.ReaderModificationCommandBatch.ExecuteAsync(IRelationalConnection connection, CancellationToken cancellationToken)&#xD;
+   at Microsoft.EntityFrameworkCore.Update.Internal.BatchExecutor.ExecuteAsync(IEnumerable`1 commandBatches, IRelationalConnection connection, CancellationToken cancellationToken)&#xD;
+   at Microsoft.EntityFrameworkCore.Update.Internal.BatchExecutor.ExecuteAsync(IEnumerable`1 commandBatches, IRelationalConnection connection, CancellationToken cancellationToken)&#xD;
+   at Microsoft.EntityFrameworkCore.Update.Internal.BatchExecutor.ExecuteAsync(IEnumerable`1 commandBatches, IRelationalConnection connection, CancellationToken cancellationToken)&#xD;
+   at Microsoft.EntityFrameworkCore.Storage.RelationalDatabase.SaveChangesAsync(IList`1 entries, CancellationToken cancellationToken)&#xD;
+   at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.StateManager.SaveChangesAsync(IList`1 entriesToSave, CancellationToken cancellationToken)&#xD;
+   at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.StateManager.SaveChangesAsync(StateManager stateManager, Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)&#xD;
+   at Npgsql.EntityFrameworkCore.PostgreSQL.Storage.Internal.NpgsqlExecutionStrategy.ExecuteAsync[TState,TResult](TState state, Func`4 operation, Func`4 verifySucceeded, CancellationToken cancellationToken)&#xD;
+   at Microsoft.EntityFrameworkCore.DbContext.SaveChangesAsync(Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)&#xD;
+   at Microsoft.EntityFrameworkCore.DbContext.SaveChangesAsync(Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)&#xD;
+   at Needis.Web.Areas.Admin.Controllers.ProductController.Delete(Int32 id) in c:\Users\Natcha\needis-web\Areas\Admin\Controllers\ProductController.cs:line 294&#xD;
+   at Needis.Web.Tests.ProductDeleteTests.Deleting_a_product_referenced_by_quotation_history_deactivates_it_instead_of_throwing() in c:\Users\Natcha\needis-web\tests\Needis.Web.Tests\ProductDeleteTests.cs:line 88&#xD;
+   at Needis.Web.Tests.ProductDeleteTests.Deleting_a_product_referenced_by_quotation_history_deactivates_it_instead_of_throwing() in c:\Users\Natcha\needis-web\tests\Needis.Web.Tests\ProductDeleteTests.cs:line 91&#xD;
+--- End of stack trace from previous location ---&#xD;
+----- Inner Stack Trace -----&#xD;
+   at Npgsql.Internal.NpgsqlConnector.ReadMessageLong(Boolean async, DataRowLoadingMode dataRowLoadingMode, Boolean readingNotifications, Boolean isReadingPrependedMessage)&#xD;
+   at System.Runtime.CompilerServices.PoolingAsyncValueTaskMethodBuilder`1.StateMachineBox`1.System.Threading.Tasks.Sources.IValueTaskSource&lt;TResult&gt;.GetResult(Int16 token)&#xD;
+   at Npgsql.NpgsqlDataReader.NextResult(Boolean async, Boolean isConsuming, CancellationToken cancellationToken)&#xD;
+   at Npgsql.NpgsqlDataReader.NextResult(Boolean async, Boolean isConsuming, CancellationToken cancellationToken)&#xD;
+   at Npgsql.NpgsqlCommand.ExecuteReader(Boolean async, CommandBehavior behavior, CancellationToken cancellationToken)&#xD;
+   at Npgsql.NpgsqlCommand.ExecuteReader(Boolean async, CommandBehavior behavior, CancellationToken cancellationToken)&#xD;
+   at Npgsql.NpgsqlCommand.ExecuteDbDataReaderAsync(CommandBehavior behavior, CancellationToken cancellationToken)&#xD;
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)&#xD;
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)&#xD;
+   at Microsoft.EntityFrameworkCore.Update.ReaderModificationCommandBatch.ExecuteAsync(IRelationalConnection connection, CancellationToken cancellationToken)</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="7c747b4c-749e-45f2-9314-1297d3526918" testId="2cb34c46-7f95-2ed0-fe7d-6cea0883f99a" testName="Needis.Web.Tests.ProductDeleteTests.Deleting_an_unreferenced_product_removes_it" computerName="PC-211281116100" duration="00:00:08.3832544" startTime="2026-12-23T09:05:18.2909050+07:00" endTime="2026-12-23T09:05:18.2909909+07:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="7c747b4c-749e-45f2-9314-1297d3526918" />
+  </Results>
+  <TestDefinitions>
+    <UnitTest name="Needis.Web.Tests.ProductDeleteTests.Deleting_an_unreferenced_product_removes_it" storage="c:\users\natcha\appdata\local\temp\claude\s\287262922205\scratchpad\bin\debug\net10.0\needis.web.tests.dll" id="2cb34c46-7f95-2ed0-fe7d-6cea0883f99a">
+      <Execution id="7c747b4c-749e-45f2-9314-1297d3526918" />
+      <TestMethod codeBase="C:\Users\Natcha\AppData\Local\Temp\claude\s\287262922205\scratchpad\bin\Debug\net10.0\Needis.Web.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Needis.Web.Tests.ProductDeleteTests" name="Deleting_an_unreferenced_product_removes_it" />
+    </UnitTest>
+    <UnitTest name="Needis.Web.Tests.ProductDeleteTests.Deleting_a_product_referenced_by_quotation_history_deactivates_it_instead_of_throwing" storage="c:\users\natcha\appdata\local\temp\claude\s\287262922205\scratchpad\bin\debug\net10.0\needis.web.tests.dll" id="a263f062-47d1-fc14-c426-e8173fea465f">
+      <Execution id="4486f2f6-ce8e-4d44-82ee-c495b1e2972e" />
+      <TestMethod codeBase="C:\Users\Natcha\AppData\Local\Temp\claude\s\287262922205\scratchpad\bin\Debug\net10.0\Needis.Web.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Needis.Web.Tests.ProductDeleteTests" name="Deleting_a_product_referenced_by_quotation_history_deactivates_it_instead_of_throwing" />
+    </UnitTest>
+  </TestDefinitions>
+  <TestEntries>
+    <TestEntry testId="a263f062-47d1-fc14-c426-e8173fea465f" executionId="4486f2f6-ce8e-4d44-82ee-c495b1e2972e" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="2cb34c46-7f95-2ed0-fe7d-6cea0883f99a" executionId="7c747b4c-749e-45f2-9314-1297d3526918" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+  </TestEntries>
+  <TestLists>
+    <TestList name="Results Not in a List" id="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestList name="All Loaded Results" id="19431567-8539-422a-85d7-44ee4e166bda" />
+  </TestLists>
+  <ResultSummary outcome="Failed">
+    <Counters total="2" executed="2" passed="1" failed="1" error="0" timeout="0" aborted="0" inconclusive="0" passedButRunAborted="0" notRunnable="0" notExecuted="0" disconnected="0" warning="0" completed="0" inProgress="0" pending="0" />
+    <Output>
+      <StdOut>[xUnit.net 00:00:00.04] xUnit.net VSTest Adapter v2.8.2+699d445a1a (64-bit .NET 10.0.16)&#xD;
+[xUnit.net 00:00:01.33]   Discovering: Needis.Web.Tests&#xD;
+[xUnit.net 00:00:02.32]   Discovered:  Needis.Web.Tests&#xD;
+[xUnit.net 00:00:02.35]   Starting:    Needis.Web.Tests&#xD;
+[xUnit.net 00:02:00.25]       Microsoft.EntityFrameworkCore.DbUpdateException : An error occurred while saving the entity changes. See the inner exception for details.&#xD;
+[xUnit.net 00:02:00.26]       ---- Npgsql.PostgresException : 23503: update or delete on table "Products" violates foreign key constraint "FK_QuotationCartItems_Products_ProductId" on table "QuotationCartItems"&#xD;
+[xUnit.net 00:02:00.26]       &#xD;
+[xUnit.net 00:02:00.26]       DETAIL: Detail redacted as it may contain sensitive data. Specify 'Include Error Detail' in the connection string to include this information.&#xD;
+[xUnit.net 00:02:00.26]       Stack Trace:&#xD;
+[xUnit.net 00:02:00.26]            at Microsoft.EntityFrameworkCore.Update.ReaderModificationCommandBatch.ExecuteAsync(IRelationalConnection connection, CancellationToken cancellationToken)&#xD;
+[xUnit.net 00:02:00.26]            at Microsoft.EntityFrameworkCore.Update.Internal.BatchExecutor.ExecuteAsync(IEnumerable`1 commandBatches, IRelationalConnection connection, CancellationToken cancellationToken)&#xD;
+[xUnit.net 00:02:00.26]            at Microsoft.EntityFrameworkCore.Update.Internal.BatchExecutor.ExecuteAsync(IEnumerable`1 commandBatches, IRelationalConnection connection, CancellationToken cancellationToken)&#xD;
+[xUnit.net 00:02:00.26]            at Microsoft.EntityFrameworkCore.Update.Internal.BatchExecutor.ExecuteAsync(IEnumerable`1 commandBatches, IRelationalConnection connection, CancellationToken cancellationToken)&#xD;
+[xUnit.net 00:02:00.26]            at Microsoft.EntityFrameworkCore.Storage.RelationalDatabase.SaveChangesAsync(IList`1 entries, CancellationToken cancellationToken)&#xD;
+[xUnit.net 00:02:00.26]            at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.StateManager.SaveChangesAsync(IList`1 entriesToSave, CancellationToken cancellationToken)&#xD;
+[xUnit.net 00:02:00.26]            at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.StateManager.SaveChangesAsync(StateManager stateManager, Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)&#xD;
+[xUnit.net 00:02:00.26]            at Npgsql.EntityFrameworkCore.PostgreSQL.Storage.Internal.NpgsqlExecutionStrategy.ExecuteAsync[TState,TResult](TState state, Func`4 operation, Func`4 verifySucceeded, CancellationToken cancellationToken)&#xD;
+[xUnit.net 00:02:00.26]            at Microsoft.EntityFrameworkCore.DbContext.SaveChangesAsync(Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)&#xD;
+[xUnit.net 00:02:00.26]            at Microsoft.EntityFrameworkCore.DbContext.SaveChangesAsync(Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)&#xD;
+[xUnit.net 00:02:00.26]         c:\Users\Natcha\needis-web\Areas\Admin\Controllers\ProductController.cs(294,0): at Needis.Web.Areas.Admin.Controllers.ProductController.Delete(Int32 id)&#xD;
+[xUnit.net 00:02:00.26]         c:\Users\Natcha\needis-web\tests\Needis.Web.Tests\ProductDeleteTests.cs(88,0): at Needis.Web.Tests.ProductDeleteTests.Deleting_a_product_referenced_by_quotation_history_deactivates_it_instead_of_throwing()&#xD;
+[xUnit.net 00:02:00.26]         c:\Users\Natcha\needis-web\tests\Needis.Web.Tests\ProductDeleteTests.cs(91,0): at Needis.Web.Tests.ProductDeleteTests.Deleting_a_product_referenced_by_quotation_history_deactivates_it_instead_of_throwing()&#xD;
+[xUnit.net 00:02:00.26]         --- End of stack trace from previous location ---&#xD;
+[xUnit.net 00:02:00.26]         ----- Inner Stack Trace -----&#xD;
+[xUnit.net 00:02:00.26]            at Npgsql.Internal.NpgsqlConnector.ReadMessageLong(Boolean async, DataRowLoadingMode dataRowLoadingMode, Boolean readingNotifications, Boolean isReadingPrependedMessage)&#xD;
+[xUnit.net 00:02:00.26]            at System.Runtime.CompilerServices.PoolingAsyncValueTaskMethodBuilder`1.StateMachineBox`1.System.Threading.Tasks.Sources.IValueTaskSource&lt;TResult&gt;.GetResult(Int16 token)&#xD;
+[xUnit.net 00:02:00.26]            at Npgsql.NpgsqlDataReader.NextResult(Boolean async, Boolean isConsuming, CancellationToken cancellationToken)&#xD;
+[xUnit.net 00:02:00.26]            at Npgsql.NpgsqlDataReader.NextResult(Boolean async, Boolean isConsuming, CancellationToken cancellationToken)&#xD;
+[xUnit.net 00:02:00.26]            at Npgsql.NpgsqlCommand.ExecuteReader(Boolean async, CommandBehavior behavior, CancellationToken cancellationToken)&#xD;
+[xUnit.net 00:02:00.26]            at Npgsql.NpgsqlCommand.ExecuteReader(Boolean async, CommandBehavior behavior, CancellationToken cancellationToken)&#xD;
+[xUnit.net 00:02:00.26]            at Npgsql.NpgsqlCommand.ExecuteDbDataReaderAsync(CommandBehavior behavior, CancellationToken cancellationToken)&#xD;
+[xUnit.net 00:02:00.26]            at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)&#xD;
+[xUnit.net 00:02:00.26]            at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)&#xD;
+[xUnit.net 00:02:00.26]            at Microsoft.EntityFrameworkCore.Update.ReaderModificationCommandBatch.ExecuteAsync(IRelationalConnection connection, CancellationToken cancellationToken)&#xD;
+[xUnit.net 00:02:00.27]   Finished:    Needis.Web.Tests&#xD;
+</StdOut>
+    </Output>
+    <RunInfos>
+      <RunInfo computerName="PC-211281116100" outcome="Error" timestamp="2026-12-23T09:06:02.1861687+07:00">
+        <Text>[xUnit.net 00:02:00.25]     Needis.Web.Tests.ProductDeleteTests.Deleting_a_product_referenced_by_quotation_history_deactivates_it_instead_of_throwing [FAIL]</Text>
+      </RunInfo>
+    </RunInfos>
+  </ResultSummary>
+</TestRun>

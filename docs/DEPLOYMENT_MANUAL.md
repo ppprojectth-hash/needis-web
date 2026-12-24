@@ -258,8 +258,8 @@ ASPNETCORE_URLS=http://+:10000
 | `AppSettings__AdminEmail` | อีเมล Admin เริ่มต้น | `admin@example.com` |
 | `EmailSettings__SmtpHost` | SMTP Server | `smtp.gmail.com` |
 | `EmailSettings__SmtpPort` | SMTP Port | `587` |
-| `EmailSettings__SmtpUser` | อีเมลผู้ส่ง | `noreply@yourcompany.com` |
-| `EmailSettings__SmtpPass` | รหัสผ่าน SMTP | `your-app-password` |
+| `EmailSettings__SmtpUsername` | อีเมลผู้ส่ง | `noreply@yourcompany.com` |
+| `EmailSettings__SmtpPassword` | รหัสผ่าน SMTP | `your-app-password` |
 | `EmailSettings__FromName` | ชื่อผู้ส่ง | `Neediss Support` |
 
 ### วิธีตั้ง Environment Variables

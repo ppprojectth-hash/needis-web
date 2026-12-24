@@ -78,6 +78,7 @@ public class ServiceController : Controller
     // ── Create ───────────────────────────────────────────────────────────────
 
     [HttpGet]
+    [RequirePermission("Service.Edit")]
     public IActionResult Create()
     {
         ViewData["Title"] = "Create Service";
@@ -85,6 +86,7 @@ public class ServiceController : Controller
     }
 
     [HttpPost, ValidateAntiForgeryToken]
+    [RequirePermission("Service.Edit")]
     public async Task<IActionResult> Create(ServiceViewModel vm)
     {
         ViewData["Title"] = "Create Service";
@@ -163,6 +165,7 @@ public class ServiceController : Controller
     // ── Edit ─────────────────────────────────────────────────────────────────
 
     [HttpGet]
+    [RequirePermission("Service.Edit")]
     public async Task<IActionResult> Edit(int id)
     {
         ViewData["Title"] = "Edit Service";
@@ -194,6 +197,7 @@ public class ServiceController : Controller
     }
 
     [HttpPost, ValidateAntiForgeryToken]
+    [RequirePermission("Service.Edit")]
     public async Task<IActionResult> Edit(int id, ServiceViewModel vm)
     {
         ViewData["Title"] = "Edit Service";
@@ -306,6 +310,7 @@ public class ServiceController : Controller
     // ── Delete ───────────────────────────────────────────────────────────────
 
     [HttpPost, ValidateAntiForgeryToken]
+    [RequirePermission("Service.Edit")]
     public async Task<IActionResult> Delete(int id)
     {
         var entity = await _db.Services.FindAsync(id);

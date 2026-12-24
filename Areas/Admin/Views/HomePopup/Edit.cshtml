@@ -87,7 +87,7 @@
                     <div class="mb-4">
                         <label asp-for="ImageFile" class="form-label small fw-semibold">@Html.DisplayNameFor(m => m.ImageFile)</label>
                         <div id="popupImagePreviewWrap" class="admin-upload-preview-frame mb-1 @(string.IsNullOrEmpty(Model.ImageUrl) ? "d-none" : "")">
-                            <img id="popupImagePreview" src="@(Model.ImageUrl ?? "#")" alt="Preview" class="admin-image-preview" />
+                            <img id="popupImagePreview" src="@(Model.ImageUrl ?? "data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==")" alt="Preview" class="admin-image-preview" />
                         </div>
                         @if (!string.IsNullOrEmpty(Model.ImageUrl))
                         {
@@ -106,7 +106,7 @@
                     <div>
                         <label asp-for="MobileImageFile" class="form-label small fw-semibold">@Html.DisplayNameFor(m => m.MobileImageFile)</label>
                         <div id="popupMobileImagePreviewWrap" class="admin-upload-preview-frame mb-1 @(string.IsNullOrEmpty(Model.MobileImageUrl) ? "d-none" : "")">
-                            <img id="popupMobileImagePreview" src="@(Model.MobileImageUrl ?? "#")" alt="Preview" class="admin-image-preview" />
+                            <img id="popupMobileImagePreview" src="@(Model.MobileImageUrl ?? "data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==")" alt="Preview" class="admin-image-preview" />
                         </div>
                         @if (!string.IsNullOrEmpty(Model.MobileImageUrl))
                         {

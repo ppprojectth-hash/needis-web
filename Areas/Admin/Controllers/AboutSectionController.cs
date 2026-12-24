@@ -53,6 +53,7 @@ public class AboutSectionController : Controller
     // ── Create ───────────────────────────────────────────────────────────────
 
     [HttpGet]
+    [RequirePermission("About.Edit")]
     public IActionResult Create()
     {
         ViewData["Title"] = "Create About Section";
@@ -60,6 +61,7 @@ public class AboutSectionController : Controller
     }
 
     [HttpPost, ValidateAntiForgeryToken]
+    [RequirePermission("About.Edit")]
     public async Task<IActionResult> Create(AboutSectionViewModel vm)
     {
         ViewData["Title"] = "Create About Section";
@@ -106,6 +108,7 @@ public class AboutSectionController : Controller
     // ── Edit ─────────────────────────────────────────────────────────────────
 
     [HttpGet]
+    [RequirePermission("About.Edit")]
     public async Task<IActionResult> Edit(int id)
     {
         ViewData["Title"] = "Edit About Section";
@@ -130,6 +133,7 @@ public class AboutSectionController : Controller
     }
 
     [HttpPost, ValidateAntiForgeryToken]
+    [RequirePermission("About.Edit")]
     public async Task<IActionResult> Edit(int id, AboutSectionViewModel vm)
     {
         ViewData["Title"] = "Edit About Section";
@@ -174,6 +178,7 @@ public class AboutSectionController : Controller
     // ── Delete ───────────────────────────────────────────────────────────────
 
     [HttpPost, ValidateAntiForgeryToken]
+    [RequirePermission("About.Edit")]
     public async Task<IActionResult> Delete(int id)
     {
         var entity = await _db.AboutSections.FindAsync(id);
@@ -210,6 +215,7 @@ public class AboutSectionController : Controller
     }
 
     [HttpGet]
+    [RequirePermission("About.Edit")]
     public async Task<IActionResult> CreateItem(int sectionId)
     {
         var section = await _db.AboutSections.AsNoTracking()
@@ -222,6 +228,7 @@ public class AboutSectionController : Controller
     }
 
     [HttpPost, ValidateAntiForgeryToken]
+    [RequirePermission("About.Edit")]
     public async Task<IActionResult> CreateItem(AboutSectionItemViewModel vm)
     {
         var section = await _db.AboutSections.AsNoTracking()
@@ -263,6 +270,7 @@ public class AboutSectionController : Controller
     }
 
     [HttpGet]
+    [RequirePermission("About.Edit")]
     public async Task<IActionResult> EditItem(int id)
     {
         var item = await _db.AboutSectionItems.AsNoTracking()
@@ -288,6 +296,7 @@ public class AboutSectionController : Controller
     }
 
     [HttpPost, ValidateAntiForgeryToken]
+    [RequirePermission("About.Edit")]
     public async Task<IActionResult> EditItem(int id, AboutSectionItemViewModel vm)
     {
         var entity = await _db.AboutSectionItems.FindAsync(id);
@@ -325,6 +334,7 @@ public class AboutSectionController : Controller
     }
 
     [HttpPost, ValidateAntiForgeryToken]
+    [RequirePermission("About.Edit")]
     public async Task<IActionResult> DeleteItem(int id)
     {
         var entity = await _db.AboutSectionItems.FindAsync(id);

@@ -118,7 +118,7 @@ public class RichContentService : IRichContentService
         return body.InnerHtml.Trim();
     }
 
-    private static HtmlSanitizer BuildSanitizer()
+    internal static HtmlSanitizer BuildSanitizer()
     {
         var sanitizer = new HtmlSanitizer();
 

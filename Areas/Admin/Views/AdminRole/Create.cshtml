@@ -1,0 +1,49 @@
+@model AdminRoleCreateViewModel
+@{
+    ViewData["Title"] = "Create Role";
+}
+
+<div class="d-flex align-items-center gap-2 mb-4">
+    <a asp-action="Index" class="btn btn-sm btn-outline-secondary"><i class="bi bi-arrow-left"></i></a>
+    <div>
+        <h5 class="fw-bold mb-0">Create Role</h5>
+        <p class="text-muted small mb-0">After saving you will choose the role's permissions.</p>
+    </div>
+</div>
+
+<form asp-action="Create" method="post" style="max-width:600px">
+    @Html.AntiForgeryToken()
+    <div class="card border-0 shadow-sm rounded-3">
+        <div class="card-body">
+            <div asp-validation-summary="ModelOnly" class="text-danger small"></div>
+            <div class="mb-3">
+                <label asp-for="RoleKey" class="form-label fw-medium small"></label>
+                <input asp-for="RoleKey" class="form-control" placeholder="e.g. ContentReviewer" />
+                <div class="form-text">Unique identifier. Cannot be changed later.</div>
+                <span asp-validation-for="RoleKey" class="text-danger small"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="RoleName" class="form-label fw-medium small"></label>
+                <input asp-for="RoleName" class="form-control" />
+                <span asp-validation-for="RoleName" class="text-danger small"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="Description" class="form-label fw-medium small"></label>
+                <textarea asp-for="Description" class="form-control" rows="2"></textarea>
+                <span asp-validation-for="Description" class="text-danger small"></span>
+            </div>
+            <div class="form-check form-switch">
+                <input asp-for="IsActive" class="form-check-input" type="checkbox" role="switch" />
+                <label asp-for="IsActive" class="form-check-label fw-medium">Active</label>
+            </div>
+        </div>
+    </div>
+    <div class="mt-3 d-flex gap-2">
+        <button type="submit" class="btn btn-primary px-4"><i class="bi bi-floppy-fill me-1"></i>Create Role</button>
+        <a asp-action="Index" class="btn btn-outline-secondary">Cancel</a>
+    </div>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

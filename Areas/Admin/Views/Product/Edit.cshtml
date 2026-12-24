@@ -292,7 +292,7 @@
                     <div class="mb-4">
                         <label class="form-label small fw-semibold">Product Image</label>
                         <div id="productImagePreviewWrap" class="admin-upload-preview-frame mb-1 @(string.IsNullOrEmpty(Model.MainImageUrl) ? "d-none" : "")">
-                            <img id="productImagePreview" src="@(Model.MainImageUrl ?? "#")" alt="Preview" class="admin-image-preview" />
+                            <img id="productImagePreview" src="@(Model.MainImageUrl ?? "data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==")" alt="Preview" class="admin-image-preview" />
                         </div>
                         @if (!string.IsNullOrEmpty(Model.MainImageUrl))
                         {

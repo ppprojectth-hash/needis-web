@@ -1,93 +1,36 @@
 using Microsoft.EntityFrameworkCore;
 using Needis.Web.Models;
+using Needis.Web.Services.Permissions;
 
 namespace Needis.Web.Data;
 
 public static class RolePermissionSeeder
 {
-    // ── All permission definitions ────────────────────────────────────────────
-    private static readonly (string Key, string Group, string Name, int Order)[] Permissions =
-    [
-        ("Dashboard.View",       "Dashboard", "View Dashboard",           1),
+    private static readonly string[] AllKeys = PermissionCatalog.AllKeys.ToArray();
 
-        ("AdminUser.View",       "System",    "View Admin Users",         10),
-        ("AdminUser.Create",     "System",    "Create Admin Users",       11),
-        ("AdminUser.Edit",       "System",    "Edit Admin Users",         12),
-        ("AdminUser.Delete",     "System",    "Delete Admin Users",       13),
-        ("Role.View",            "System",    "View Roles & Permissions", 14),
-        ("Role.Edit",            "System",    "Edit Roles & Permissions", 15),
-        ("SiteSetting.View",     "System",    "View Site Settings",       16),
-        ("SiteSetting.Edit",     "System",    "Edit Site Settings",       17),
-        ("UsageStatistic.View",  "System",    "View Usage Statistics",    18),
-
-        ("Banner.View",          "Content",   "View Banners",             20),
-        ("Banner.Create",        "Content",   "Create Banners",           21),
-        ("Banner.Edit",          "Content",   "Edit Banners",             22),
-        ("Banner.Delete",        "Content",   "Delete Banners",           23),
-        ("Category.View",        "Content",   "View Categories",          24),
-        ("Category.Create",      "Content",   "Create Categories",        25),
-        ("Category.Edit",        "Content",   "Edit Categories",          26),
-        ("Category.Delete",      "Content",   "Delete Categories",        27),
-        ("Product.View",         "Content",   "View Products",            28),
-        ("Product.Create",       "Content",   "Create Products",          29),
-        ("Product.Edit",         "Content",   "Edit Products",            30),
-        ("Product.Delete",       "Content",   "Delete Products",          31),
-
-        ("About.View",           "About",     "View About Us",            40),
-        ("About.Edit",           "About",     "Edit About Us",            41),
-
-        ("Service.View",         "Services",  "View Services",            50),
-        ("Service.Edit",         "Services",  "Edit Services",            51),
-
-        ("Activity.View",        "Activity",  "View Activities",          60),
-        ("Activity.Edit",        "Activity",  "Edit Activities",          61),
-
-        ("Quotation.View",       "Sales",     "View Quotation Requests",  70),
-        ("Quotation.Edit",       "Sales",     "Edit Quotation Requests",  71),
-        ("ContactMessage.View",  "Sales",     "View Contact Messages",    72),
-        ("ContactMessage.Edit",  "Sales",     "Edit Contact Messages",    73),
-        ("EmailLog.View",        "Sales",     "View Email Logs",          74),
-
-        ("Media.View",           "Media",     "View Media Library",       80),
-        ("Media.Upload",         "Media",     "Upload Media",             81),
-        ("Media.Edit",           "Media",     "Edit Media Metadata",      82),
-        ("Media.Delete",         "Media",     "Delete Media",             83),
-
-        ("Seo.View",             "SEO",       "View SEO Settings",        90),
-        ("Seo.Edit",             "SEO",       "Edit SEO Settings",        91),
-
-        ("Manual.View",          "System",    "View Manuals",             92),
-
-        ("HomePopup.View",       "Content",   "View Home Popups",         35),
-        ("HomePopup.Create",     "Content",   "Create Home Popups",       36),
-        ("HomePopup.Edit",       "Content",   "Edit Home Popups",         37),
-        ("HomePopup.Delete",     "Content",   "Delete Home Popups",       38),
-
-        ("SiteText.View",        "Content",   "View Website Texts",       33),
-        ("SiteText.Edit",        "Content",   "Edit Website Texts",       34),
-    ];
-
-    private static readonly string[] AllKeys =
-        Permissions.Select(p => p.Key).ToArray();
+    // Role management is a SuperAdmin duty by default (unchanged from before: Admin never had Role.Edit).
+    private static readonly string[] RoleManagementKeys =
+        ["Role.Edit", "Role.Create", "Role.Delete", "Role.AssignPermissions"];
 
     // ── Role definitions with their default permission sets ───────────────────
-    private static readonly (string Key, string Name, string? Desc, bool IsSystem, string[] PermKeys)[] Roles =
+    public static readonly (string Key, string Name, string? Desc, bool IsSystem, string[] PermKeys)[] Roles =
     [
-        ("SuperAdmin", "Super Administrator", "Full access to everything", true,
-            AllKeys),
+        ("SuperAdmin", "Super Administrator", "Full access to everything", true, AllKeys),
 
         ("Admin", "Administrator", "Manage most content", true,
-            AllKeys.Where(k => k != "Role.Edit" && k != "AdminUser.Delete").ToArray()),
+            AllKeys.Where(k => !RoleManagementKeys.Contains(k)).ToArray()),
 
         ("Editor", "Content Editor", "Manage public content", true,
         [
             "Dashboard.View",
             "SiteSetting.View",
+            "FooterContact.View", "FooterContact.Edit",
             "Banner.View",    "Banner.Create",    "Banner.Edit",    "Banner.Delete",
             "HomePopup.View", "HomePopup.Create", "HomePopup.Edit", "HomePopup.Delete",
             "SiteText.View",  "SiteText.Edit",
             "Category.View",  "Category.Create",  "Category.Edit",  "Category.Delete",
             "Product.View",   "Product.Create",   "Product.Edit",   "Product.Delete",
+            "ProductSale.View", "ProductSale.Edit",
             "About.View",     "About.Edit",
             "Service.View",   "Service.Edit",
             "Activity.View",  "Activity.Edit",
@@ -99,7 +42,7 @@ public static class RolePermissionSeeder
         ("Sales", "Sales Staff", "Manage quotations and messages", true,
         [
             "Dashboard.View",
-            "Product.View", "Service.View", "Activity.View",
+            "Product.View", "ProductSale.View", "Service.View", "Activity.View",
             "Quotation.View",      "Quotation.Edit",
             "ContactMessage.View", "ContactMessage.Edit",
             "EmailLog.View",
@@ -109,9 +52,10 @@ public static class RolePermissionSeeder
         ("Viewer", "Viewer", "Read-only access to dashboard and reports", true,
         [
             "Dashboard.View",
-            "Product.View", "Category.View",
+            "Product.View", "ProductSale.View", "Category.View",
             "HomePopup.View",
             "About.View",   "Service.View",  "Activity.View",
+            "FooterContact.View",
             "Quotation.View", "ContactMessage.View",
             "UsageStatistic.View", "EmailLog.View",
             "Media.View",
@@ -124,95 +68,121 @@ public static class RolePermissionSeeder
     {
         using var scope = serviceProvider.CreateScope();
         var db = scope.ServiceProvider.GetRequiredService<AppDbContext>();
+        await SeedAsync(db);
+    }
 
-        // ── Seed missing permissions ──────────────────────────────────────────
-        var existingKeys = (await db.AdminPermissions.AsNoTracking()
-            .Select(p => p.PermissionKey)
-            .ToListAsync())
-            .ToHashSet();
+    public static async Task SeedAsync(AppDbContext db)
+    {
+        // ── Sync permission catalog (add missing, refresh text, retire unknown) ──
+        var existing = await db.AdminPermissions.ToListAsync();
+        var existingKeys = existing.Select(p => p.PermissionKey).ToHashSet();
+        var newKeys = new List<string>();
 
-        var toAdd = Permissions
-            .Where(p => !existingKeys.Contains(p.Key))
-            .Select(p => new AdminPermission
-            {
-                PermissionKey   = p.Key,
-                PermissionGroup = p.Group,
-                PermissionName  = p.Name,
-                DisplayOrder    = p.Order,
-                IsActive        = true,
-                IsDelete        = false,
-                CreatedAt       = DateTime.UtcNow,
-                CreatedBy       = "Seeder",
-            })
-            .ToList();
-
-        if (toAdd.Count > 0)
+        foreach (var def in PermissionCatalog.All)
         {
-            db.AdminPermissions.AddRange(toAdd);
-            await db.SaveChangesAsync();
+            var row = existing.FirstOrDefault(p => p.PermissionKey == def.Key);
+            if (row is null)
+            {
+                db.AdminPermissions.Add(new AdminPermission
+                {
+                    PermissionKey   = def.Key,
+                    PermissionGroup = def.Module,
+                    PermissionName  = def.Name,
+                    Description     = def.Description,
+                    DisplayOrder    = def.Order,
+                    IsActive        = true,
+                    CreatedAt       = DateTime.UtcNow,
+                    CreatedBy       = "Seeder",
+                });
+                newKeys.Add(def.Key);
+            }
+            else
+            {
+                row.PermissionGroup = def.Module;
+                row.PermissionName  = def.Name;
+                row.Description     = def.Description;
+                row.DisplayOrder    = def.Order;
+                row.IsActive        = true;
+                row.IsDelete        = false;
+            }
         }
 
-        // Reload full permission dictionary
+        // Permissions that nothing enforces are hidden from the UI (kept in DB for history).
+        foreach (var p in existing.Where(p => !PermissionCatalog.Contains(p.PermissionKey)))
+            p.IsActive = false;
+
+        await db.SaveChangesAsync();
+
         var permDict = await db.AdminPermissions.AsNoTracking()
-            .Where(p => !p.IsDelete)
+            .Where(p => !p.IsDelete && p.IsActive)
             .ToDictionaryAsync(p => p.PermissionKey, p => p.Id);
 
         // ── Seed roles and their permissions ─────────────────────────────────
         foreach (var (roleKey, roleName, desc, isSystem, permKeys) in Roles)
         {
             var role = await db.AdminRoles.FirstOrDefaultAsync(r => r.RoleKey == roleKey);
+            var created = false;
             if (role is null)
             {
                 role = new AdminRole
                 {
-                    RoleKey     = roleKey,
-                    RoleName    = roleName,
-                    Description = desc,
-                    IsSystem    = isSystem,
-                    IsActive    = true,
-                    IsDelete    = false,
-                    CreatedAt   = DateTime.UtcNow,
-                    CreatedBy   = "Seeder",
+                    RoleKey = roleKey, RoleName = roleName, Description = desc, IsSystem = isSystem,
+                    IsActive = true, IsDelete = false, CreatedAt = DateTime.UtcNow, CreatedBy = "Seeder",
                 };
                 db.AdminRoles.Add(role);
                 await db.SaveChangesAsync();
+                created = true;
             }
 
-            // Only seed permissions if none exist yet (preserves custom edits)
-            var hasPerms = await db.AdminRolePermissions.AnyAsync(rp => rp.AdminRoleId == role.Id);
-            if (!hasPerms)
+            // Only seed the full default set if none exist yet (preserves custom edits)
+            if (created || !await db.AdminRolePermissions.AnyAsync(rp => rp.AdminRoleId == role.Id))
             {
-                var rolePerms = permKeys
-                    .Where(k => permDict.ContainsKey(k))
-                    .Select(k => new AdminRolePermission
-                    {
-                        AdminRoleId       = role.Id,
-                        AdminPermissionId = permDict[k],
-                        CreatedAt         = DateTime.UtcNow,
-                        CreatedBy         = "Seeder",
-                    })
-                    .ToList();
-
-                db.AdminRolePermissions.AddRange(rolePerms);
+                db.AdminRolePermissions.AddRange(permKeys.Where(permDict.ContainsKey).Select(k => new AdminRolePermission
+                {
+                    AdminRoleId = role.Id, AdminPermissionId = permDict[k], CreatedAt = DateTime.UtcNow, CreatedBy = "Seeder",
+                }));
                 await db.SaveChangesAsync();
             }
         }
 
-        // ── Link existing SuperAdmin users to the SuperAdmin role ─────────────
-        var superAdminRole = await db.AdminRoles.AsNoTracking()
-            .FirstOrDefaultAsync(r => r.RoleKey == "SuperAdmin");
+        // ── One-time backward-compatibility grants for keys created in this run ──
+        // (never re-applied afterwards, so an admin's later revocation is respected)
+        foreach (var key in newKeys.Where(permDict.ContainsKey))
+        {
+            var permId = permDict[key];
+            var targetRoleIds = new HashSet<int>();
 
+            if (PermissionCatalog.InheritedFrom.TryGetValue(key, out var sources))
+            {
+                var ids = await db.AdminRolePermissions.AsNoTracking()
+                    .Where(rp => sources.Contains(rp.AdminPermission!.PermissionKey))
+                    .Select(rp => rp.AdminRoleId).ToListAsync();
+                foreach (var id in ids) targetRoleIds.Add(id);
+            }
+            if (PermissionCatalog.SystemRoleGrantsForNewKeys.TryGetValue(key, out var roleKeys))
+            {
+                var ids = await db.AdminRoles.AsNoTracking()
+                    .Where(r => roleKeys.Contains(r.RoleKey)).Select(r => r.Id).ToListAsync();
+                foreach (var id in ids) targetRoleIds.Add(id);
+            }
+
+            foreach (var roleId in targetRoleIds)
+            {
+                if (await db.AdminRolePermissions.AnyAsync(rp => rp.AdminRoleId == roleId && rp.AdminPermissionId == permId))
+                    continue;
+                db.AdminRolePermissions.Add(new AdminRolePermission
+                    { AdminRoleId = roleId, AdminPermissionId = permId, CreatedAt = DateTime.UtcNow, CreatedBy = "Seeder" });
+            }
+        }
+        await db.SaveChangesAsync();
+
+        // ── Link existing SuperAdmin users to the SuperAdmin role ─────────────
+        var superAdminRole = await db.AdminRoles.AsNoTracking().FirstOrDefaultAsync(r => r.RoleKey == "SuperAdmin");
         if (superAdminRole is not null)
         {
-            var unlinked = await db.AdminUsers
-                .Where(u => u.Role == "SuperAdmin" && u.AdminRoleId == null)
-                .ToListAsync();
-
-            foreach (var u in unlinked)
-                u.AdminRoleId = superAdminRole.Id;
-
-            if (unlinked.Count > 0)
-                await db.SaveChangesAsync();
+            var unlinked = await db.AdminUsers.Where(u => u.Role == "SuperAdmin" && u.AdminRoleId == null).ToListAsync();
+            foreach (var u in unlinked) u.AdminRoleId = superAdminRole.Id;
+            if (unlinked.Count > 0) await db.SaveChangesAsync();
         }
     }
 }

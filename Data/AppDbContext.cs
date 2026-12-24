@@ -50,6 +50,31 @@ public class AppDbContext : DbContext
     public DbSet<HomePopup>              HomePopups             => Set<HomePopup>();
     public DbSet<SiteText>               SiteTexts              => Set<SiteText>();
 
+    // Every rich-text field is sanitised on save, whichever controller wrote it.
+    private void SanitizeRichText()
+    {
+        foreach (var e in ChangeTracker.Entries())
+        {
+            if (e.State is not (EntityState.Added or EntityState.Modified)) continue;
+            if (!Needis.Web.Services.Content.RichTextStorage.Fields.TryGetValue(e.Entity.GetType(), out var props)) continue;
+            foreach (var name in props)
+            {
+                var p = e.Property(name);
+                if (e.State == EntityState.Modified && !p.IsModified) continue;
+                if (p.CurrentValue is string s)
+                {
+                    var clean = Needis.Web.Services.Content.RichTextStorage.Sanitize(s);
+                    if (!ReferenceEquals(clean, s) && clean != s) p.CurrentValue = clean;
+                }
+            }
+        }
+    }
+
+    public override int SaveChanges(bool acceptAllChangesOnSuccess) { SanitizeRichText(); return base.SaveChanges(acceptAllChangesOnSuccess); }
+
+    public override Task<int> SaveChangesAsync(bool acceptAllChangesOnSuccess, CancellationToken cancellationToken = default)
+    { SanitizeRichText(); return base.SaveChangesAsync(acceptAllChangesOnSuccess, cancellationToken); }
+
     protected override void ConfigureConventions(ModelConfigurationBuilder configurationBuilder)
     {
         // Store all DateTime as timestamptz (UTC) in PostgreSQL

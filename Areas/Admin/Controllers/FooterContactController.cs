@@ -9,7 +9,7 @@ namespace Needis.Web.Areas.Admin.Controllers;
 
 [Area("Admin")]
 [Authorize]
-[RequirePermission("SiteSetting.View")]
+[RequirePermission("FooterContact.View")]
 public class FooterContactController : Controller
 {
     private readonly AppDbContext _db;
@@ -36,6 +36,7 @@ public class FooterContactController : Controller
 
     [HttpPost]
     [ValidateAntiForgeryToken]
+    [RequirePermission("FooterContact.Edit")]
     public async Task<IActionResult> Index(FooterContactViewModel vm)
     {
         if (!ModelState.IsValid)

@@ -16,11 +16,11 @@
                     <span asp-validation-for="StatKey" class="text-danger small"></span>
                 </div>
                 <div class="col-md-6">
-                    <label asp-for="SourceType" class="form-label fw-medium">Source Type <span class="text-danger">*</span></label>
+                    <label asp-for="SourceType" class="form-label fw-medium">Value mode <span class="text-danger">*</span></label>
                     <select asp-for="SourceType" class="form-select">
                         @foreach (var t in validTypes)
                         {
-                            <option value="@t" selected="@(Model.SourceType == t ? "selected" : null)">@t</option>
+                            <option value="@t" selected="@(Model.SourceType == t ? "selected" : null)">@(t switch { "Manual" => "Manual — I enter the number myself", "GlobalBrandCount" => "Automatic — count of active Global Brands", "ExpertStaffCount" => "Automatic — count of active Expert Staff", "ProductSoldCount" => "Automatic — Instruments delivered (Product Sales)", _ => t })</option>
                         }
                     </select>
                 </div>
@@ -43,7 +43,14 @@
                 </div>
                 <div class="col-md-4">
                     <label asp-for="ManualValue" class="form-label fw-medium">Manual Value</label>
-                    <input asp-for="ManualValue" type="number" class="form-control" />
+                    <input asp-for="ManualValue" type="number" min="0" max="999999999" class="form-control" />
+                    <span asp-validation-for="ManualValue" class="text-danger small"></span>
+                    <div class="form-text" data-manual-hint>
+                        Only used when Value mode is <strong>Manual</strong>. Automatic types are calculated:
+                        GlobalBrandCount = active Brand Partners flagged "Global Brand";
+                        ExpertStaffCount = active Staff flagged "Expert";
+                        ProductSoldCount = sum of active Product Sale quantities with "Count in About stats".
+                    </div>
                 </div>
                 <div class="col-md-4">
                     <label asp-for="Prefix" class="form-label fw-medium">Prefix</label>
@@ -79,4 +86,13 @@
         </form>
     </div>
 </div>
-@section Scripts { <partial name="_ValidationScriptsPartial" /> }
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script>
+        (function () {
+            var src = document.getElementById('SourceType'), val = document.getElementById('ManualValue');
+            function sync() { var manual = src.value === 'Manual'; val.disabled = !manual; if (!manual) val.value = ''; }
+            src.addEventListener('change', sync); sync();
+        })();
+    </script>
+}

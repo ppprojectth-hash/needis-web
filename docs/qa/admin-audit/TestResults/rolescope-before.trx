@@ -1,0 +1,139 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TestRun id="f7c6e377-c38d-4795-adfa-ceb6f0b0f9b7" name="Natcha@PC-211281116100 2026-12-23 16:21:40" runUser="PC-211281116100\Natcha" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
+  <Times creation="2026-12-23T16:21:40.6128926+07:00" queuing="2026-12-23T16:21:40.6128932+07:00" start="2026-12-23T16:21:26.9074462+07:00" finish="2026-12-23T16:21:41.8283511+07:00" />
+  <TestSettings name="default" id="1a8f2bb1-c6d6-4fda-9849-ee71855ce6b9">
+    <Deployment runDeploymentRoot="Natcha_PC-211281116100_2026-12-23_16_21_40" />
+  </TestSettings>
+  <Results>
+    <UnitTestResult executionId="861a2705-acd1-4550-aa76-abcfd5a43016" testId="afdeac33-4123-e601-a27c-9d38092cab17" testName="Needis.Web.Tests.RoleScopeTests.Admin_cannot_change_the_role_it_is_using" computerName="PC-211281116100" duration="00:00:00.0388257" startTime="2026-12-23T16:21:41.3422341+07:00" endTime="2026-12-23T16:21:41.3422344+07:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="861a2705-acd1-4550-aa76-abcfd5a43016" />
+    <UnitTestResult executionId="cdb858e9-ea54-4239-9e5c-d047ce887c87" testId="3fa902e4-112d-8e64-51fc-53bf382822ef" testName="Needis.Web.Tests.RoleScopeTests.Admin_cannot_delete_system_roles_or_superadmin" computerName="PC-211281116100" duration="00:00:00.0403163" startTime="2026-12-23T16:21:41.3032078+07:00" endTime="2026-12-23T16:21:41.3032083+07:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="cdb858e9-ea54-4239-9e5c-d047ce887c87" />
+    <UnitTestResult executionId="4608dc14-c532-4afc-8356-3a3fdb28c081" testId="a9d24600-6fc0-1d50-d9a6-07d7f9cbb38b" testName="Needis.Web.Tests.RoleScopeTests.Admin_cannot_change_permissions_of_a_system_role" computerName="PC-211281116100" duration="00:00:00.0509317" startTime="2026-12-23T16:21:41.2637399+07:00" endTime="2026-12-23T16:21:41.2637404+07:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="4608dc14-c532-4afc-8356-3a3fdb28c081">
+      <Output>
+        <ErrorInfo>
+          <Message>Assert.DoesNotContain() Failure: Item found in set&#xD;
+Set:   ["Product.View", "Product.Edit"]&#xD;
+Found: "Product.Edit"</Message>
+          <StackTrace>   at Needis.Web.Tests.RoleScopeTests.Admin_cannot_change_permissions_of_a_system_role() in c:\Users\Natcha\needis-web\tests\Needis.Web.Tests\RoleScopeTests.cs:line 87&#xD;
+--- End of stack trace from previous location ---</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="f8f335ec-6e3f-440b-99d2-ae198c7ef9fd" testId="ca29b5dc-a8cd-572f-e855-67cf08ac21da" testName="Needis.Web.Tests.RoleScopeTests.Admin_with_role_permissions_can_create_edit_assign_and_delete_a_custom_role" computerName="PC-211281116100" duration="00:00:00.3697811" startTime="2026-12-23T16:21:41.2063919+07:00" endTime="2026-12-23T16:21:41.2063923+07:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="f8f335ec-6e3f-440b-99d2-ae198c7ef9fd" />
+    <UnitTestResult executionId="74d33dfc-c0fe-48e5-bfaa-55450b0fbe0e" testId="4804b81a-8398-e3e8-98b1-2c3726493f0c" testName="Needis.Web.Tests.RoleScopeTests.Clone_never_hands_out_permissions_the_actor_lacks" computerName="PC-211281116100" duration="00:00:00.1454697" startTime="2026-12-23T16:21:41.4923114+07:00" endTime="2026-12-23T16:21:41.4923118+07:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="74d33dfc-c0fe-48e5-bfaa-55450b0fbe0e">
+      <Output>
+        <ErrorInfo>
+          <Message>System.InvalidOperationException : Sequence contains no elements</Message>
+          <StackTrace>   at System.Linq.ThrowHelper.ThrowNoElementsException()&#xD;
+   at lambda_method574(Closure)&#xD;
+   at Microsoft.EntityFrameworkCore.InMemory.Query.Internal.InMemoryQueryExpression.ResultEnumerable.GetEnumerator()&#xD;
+   at Microsoft.EntityFrameworkCore.InMemory.Query.Internal.InMemoryShapedQueryCompilingExpressionVisitor.QueryingEnumerable`1.Enumerator.MoveNextHelper()&#xD;
+   at Microsoft.EntityFrameworkCore.InMemory.Query.Internal.InMemoryShapedQueryCompilingExpressionVisitor.QueryingEnumerable`1.Enumerator.MoveNextAsync()&#xD;
+   at Microsoft.EntityFrameworkCore.Query.ShapedQueryCompilingExpressionVisitor.SingleAsync[TSource](IAsyncEnumerable`1 asyncEnumerable, CancellationToken cancellationToken)&#xD;
+   at Microsoft.EntityFrameworkCore.Query.ShapedQueryCompilingExpressionVisitor.SingleAsync[TSource](IAsyncEnumerable`1 asyncEnumerable, CancellationToken cancellationToken)&#xD;
+   at Needis.Web.Tests.RoleScopeTests.Clone_never_hands_out_permissions_the_actor_lacks() in c:\Users\Natcha\needis-web\tests\Needis.Web.Tests\RoleScopeTests.cs:line 123&#xD;
+--- End of stack trace from previous location ---</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="f25de8f6-de8f-432a-9287-00d9e1f42e51" testId="c7d226f1-a183-964a-7592-a396c9304249" testName="Needis.Web.Tests.RoleScopeTests.Admin_cannot_grant_a_permission_it_does_not_hold" computerName="PC-211281116100" duration="00:00:06.1504590" startTime="2026-12-23T16:21:40.4984068+07:00" endTime="2026-12-23T16:21:40.4984999+07:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="f25de8f6-de8f-432a-9287-00d9e1f42e51" />
+    <UnitTestResult executionId="9bccb9dc-9010-40fe-b3fc-6a6269ec07b3" testId="d4646e2b-602f-347a-87a5-977fbb73a7b0" testName="Needis.Web.Tests.RoleScopeTests.Admin_cannot_rename_or_deactivate_a_system_role" computerName="PC-211281116100" duration="00:00:00.2459238" startTime="2026-12-23T16:21:40.8502386+07:00" endTime="2026-12-23T16:21:40.8502389+07:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="9bccb9dc-9010-40fe-b3fc-6a6269ec07b3">
+      <Output>
+        <ErrorInfo>
+          <Message>Assert.IsType() Failure: Value is not the exact type&#xD;
+Expected: typeof(Microsoft.AspNetCore.Mvc.ViewResult)&#xD;
+Actual:   typeof(Microsoft.AspNetCore.Mvc.RedirectToActionResult)</Message>
+          <StackTrace>   at Needis.Web.Tests.RoleScopeTests.Admin_cannot_rename_or_deactivate_a_system_role() in c:\Users\Natcha\needis-web\tests\Needis.Web.Tests\RoleScopeTests.cs:line 95&#xD;
+--- End of stack trace from previous location ---</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+  </Results>
+  <TestDefinitions>
+    <UnitTest name="Needis.Web.Tests.RoleScopeTests.Admin_with_role_permissions_can_create_edit_assign_and_delete_a_custom_role" storage="c:\users\natcha\appdata\local\temp\claude\s\287262922205\scratchpad\bin\debug\net10.0\needis.web.tests.dll" id="ca29b5dc-a8cd-572f-e855-67cf08ac21da">
+      <Execution id="f8f335ec-6e3f-440b-99d2-ae198c7ef9fd" />
+      <TestMethod codeBase="C:\Users\Natcha\AppData\Local\Temp\claude\s\287262922205\scratchpad\bin\Debug\net10.0\Needis.Web.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Needis.Web.Tests.RoleScopeTests" name="Admin_with_role_permissions_can_create_edit_assign_and_delete_a_custom_role" />
+    </UnitTest>
+    <UnitTest name="Needis.Web.Tests.RoleScopeTests.Admin_cannot_change_permissions_of_a_system_role" storage="c:\users\natcha\appdata\local\temp\claude\s\287262922205\scratchpad\bin\debug\net10.0\needis.web.tests.dll" id="a9d24600-6fc0-1d50-d9a6-07d7f9cbb38b">
+      <Execution id="4608dc14-c532-4afc-8356-3a3fdb28c081" />
+      <TestMethod codeBase="C:\Users\Natcha\AppData\Local\Temp\claude\s\287262922205\scratchpad\bin\Debug\net10.0\Needis.Web.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Needis.Web.Tests.RoleScopeTests" name="Admin_cannot_change_permissions_of_a_system_role" />
+    </UnitTest>
+    <UnitTest name="Needis.Web.Tests.RoleScopeTests.Admin_cannot_grant_a_permission_it_does_not_hold" storage="c:\users\natcha\appdata\local\temp\claude\s\287262922205\scratchpad\bin\debug\net10.0\needis.web.tests.dll" id="c7d226f1-a183-964a-7592-a396c9304249">
+      <Execution id="f25de8f6-de8f-432a-9287-00d9e1f42e51" />
+      <TestMethod codeBase="C:\Users\Natcha\AppData\Local\Temp\claude\s\287262922205\scratchpad\bin\Debug\net10.0\Needis.Web.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Needis.Web.Tests.RoleScopeTests" name="Admin_cannot_grant_a_permission_it_does_not_hold" />
+    </UnitTest>
+    <UnitTest name="Needis.Web.Tests.RoleScopeTests.Admin_cannot_delete_system_roles_or_superadmin" storage="c:\users\natcha\appdata\local\temp\claude\s\287262922205\scratchpad\bin\debug\net10.0\needis.web.tests.dll" id="3fa902e4-112d-8e64-51fc-53bf382822ef">
+      <Execution id="cdb858e9-ea54-4239-9e5c-d047ce887c87" />
+      <TestMethod codeBase="C:\Users\Natcha\AppData\Local\Temp\claude\s\287262922205\scratchpad\bin\Debug\net10.0\Needis.Web.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Needis.Web.Tests.RoleScopeTests" name="Admin_cannot_delete_system_roles_or_superadmin" />
+    </UnitTest>
+    <UnitTest name="Needis.Web.Tests.RoleScopeTests.Clone_never_hands_out_permissions_the_actor_lacks" storage="c:\users\natcha\appdata\local\temp\claude\s\287262922205\scratchpad\bin\debug\net10.0\needis.web.tests.dll" id="4804b81a-8398-e3e8-98b1-2c3726493f0c">
+      <Execution id="74d33dfc-c0fe-48e5-bfaa-55450b0fbe0e" />
+      <TestMethod codeBase="C:\Users\Natcha\AppData\Local\Temp\claude\s\287262922205\scratchpad\bin\Debug\net10.0\Needis.Web.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Needis.Web.Tests.RoleScopeTests" name="Clone_never_hands_out_permissions_the_actor_lacks" />
+    </UnitTest>
+    <UnitTest name="Needis.Web.Tests.RoleScopeTests.Admin_cannot_rename_or_deactivate_a_system_role" storage="c:\users\natcha\appdata\local\temp\claude\s\287262922205\scratchpad\bin\debug\net10.0\needis.web.tests.dll" id="d4646e2b-602f-347a-87a5-977fbb73a7b0">
+      <Execution id="9bccb9dc-9010-40fe-b3fc-6a6269ec07b3" />
+      <TestMethod codeBase="C:\Users\Natcha\AppData\Local\Temp\claude\s\287262922205\scratchpad\bin\Debug\net10.0\Needis.Web.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Needis.Web.Tests.RoleScopeTests" name="Admin_cannot_rename_or_deactivate_a_system_role" />
+    </UnitTest>
+    <UnitTest name="Needis.Web.Tests.RoleScopeTests.Admin_cannot_change_the_role_it_is_using" storage="c:\users\natcha\appdata\local\temp\claude\s\287262922205\scratchpad\bin\debug\net10.0\needis.web.tests.dll" id="afdeac33-4123-e601-a27c-9d38092cab17">
+      <Execution id="861a2705-acd1-4550-aa76-abcfd5a43016" />
+      <TestMethod codeBase="C:\Users\Natcha\AppData\Local\Temp\claude\s\287262922205\scratchpad\bin\Debug\net10.0\Needis.Web.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Needis.Web.Tests.RoleScopeTests" name="Admin_cannot_change_the_role_it_is_using" />
+    </UnitTest>
+  </TestDefinitions>
+  <TestEntries>
+    <TestEntry testId="afdeac33-4123-e601-a27c-9d38092cab17" executionId="861a2705-acd1-4550-aa76-abcfd5a43016" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="3fa902e4-112d-8e64-51fc-53bf382822ef" executionId="cdb858e9-ea54-4239-9e5c-d047ce887c87" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="a9d24600-6fc0-1d50-d9a6-07d7f9cbb38b" executionId="4608dc14-c532-4afc-8356-3a3fdb28c081" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="ca29b5dc-a8cd-572f-e855-67cf08ac21da" executionId="f8f335ec-6e3f-440b-99d2-ae198c7ef9fd" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="4804b81a-8398-e3e8-98b1-2c3726493f0c" executionId="74d33dfc-c0fe-48e5-bfaa-55450b0fbe0e" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="c7d226f1-a183-964a-7592-a396c9304249" executionId="f25de8f6-de8f-432a-9287-00d9e1f42e51" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="d4646e2b-602f-347a-87a5-977fbb73a7b0" executionId="9bccb9dc-9010-40fe-b3fc-6a6269ec07b3" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+  </TestEntries>
+  <TestLists>
+    <TestList name="Results Not in a List" id="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestList name="All Loaded Results" id="19431567-8539-422a-85d7-44ee4e166bda" />
+  </TestLists>
+  <ResultSummary outcome="Failed">
+    <Counters total="7" executed="7" passed="4" failed="3" error="0" timeout="0" aborted="0" inconclusive="0" passedButRunAborted="0" notRunnable="0" notExecuted="0" disconnected="0" warning="0" completed="0" inProgress="0" pending="0" />
+    <Output>
+      <StdOut>[xUnit.net 00:00:00.04] xUnit.net VSTest Adapter v2.8.2+699d445a1a (64-bit .NET 10.0.16)&#xD;
+[xUnit.net 00:00:01.65]   Discovering: Needis.Web.Tests&#xD;
+[xUnit.net 00:00:02.67]   Discovered:  Needis.Web.Tests&#xD;
+[xUnit.net 00:00:02.70]   Starting:    Needis.Web.Tests&#xD;
+[xUnit.net 00:00:09.35]       Assert.IsType() Failure: Value is not the exact type&#xD;
+[xUnit.net 00:00:09.35]       Expected: typeof(Microsoft.AspNetCore.Mvc.ViewResult)&#xD;
+[xUnit.net 00:00:09.35]       Actual:   typeof(Microsoft.AspNetCore.Mvc.RedirectToActionResult)&#xD;
+[xUnit.net 00:00:09.36]       Stack Trace:&#xD;
+[xUnit.net 00:00:09.36]         c:\Users\Natcha\needis-web\tests\Needis.Web.Tests\RoleScopeTests.cs(95,0): at Needis.Web.Tests.RoleScopeTests.Admin_cannot_rename_or_deactivate_a_system_role()&#xD;
+[xUnit.net 00:00:09.36]         --- End of stack trace from previous location ---&#xD;
+[xUnit.net 00:00:09.77]       Assert.DoesNotContain() Failure: Item found in set&#xD;
+[xUnit.net 00:00:09.77]       Set:   ["Product.View", "Product.Edit"]&#xD;
+[xUnit.net 00:00:09.77]       Found: "Product.Edit"&#xD;
+[xUnit.net 00:00:09.77]       Stack Trace:&#xD;
+[xUnit.net 00:00:09.77]         c:\Users\Natcha\needis-web\tests\Needis.Web.Tests\RoleScopeTests.cs(87,0): at Needis.Web.Tests.RoleScopeTests.Admin_cannot_change_permissions_of_a_system_role()&#xD;
+[xUnit.net 00:00:09.77]         --- End of stack trace from previous location ---&#xD;
+[xUnit.net 00:00:10.00]       System.InvalidOperationException : Sequence contains no elements&#xD;
+[xUnit.net 00:00:10.00]       Stack Trace:&#xD;
+[xUnit.net 00:00:10.00]            at System.Linq.ThrowHelper.ThrowNoElementsException()&#xD;
+[xUnit.net 00:00:10.00]            at lambda_method574(Closure)&#xD;
+[xUnit.net 00:00:10.00]            at Microsoft.EntityFrameworkCore.InMemory.Query.Internal.InMemoryQueryExpression.ResultEnumerable.GetEnumerator()&#xD;
+[xUnit.net 00:00:10.00]            at Microsoft.EntityFrameworkCore.InMemory.Query.Internal.InMemoryShapedQueryCompilingExpressionVisitor.QueryingEnumerable`1.Enumerator.MoveNextHelper()&#xD;
+[xUnit.net 00:00:10.00]            at Microsoft.EntityFrameworkCore.InMemory.Query.Internal.InMemoryShapedQueryCompilingExpressionVisitor.QueryingEnumerable`1.Enumerator.MoveNextAsync()&#xD;
+[xUnit.net 00:00:10.00]            at Microsoft.EntityFrameworkCore.Query.ShapedQueryCompilingExpressionVisitor.SingleAsync[TSource](IAsyncEnumerable`1 asyncEnumerable, CancellationToken cancellationToken)&#xD;
+[xUnit.net 00:00:10.00]            at Microsoft.EntityFrameworkCore.Query.ShapedQueryCompilingExpressionVisitor.SingleAsync[TSource](IAsyncEnumerable`1 asyncEnumerable, CancellationToken cancellationToken)&#xD;
+[xUnit.net 00:00:10.00]         c:\Users\Natcha\needis-web\tests\Needis.Web.Tests\RoleScopeTests.cs(123,0): at Needis.Web.Tests.RoleScopeTests.Clone_never_hands_out_permissions_the_actor_lacks()&#xD;
+[xUnit.net 00:00:10.00]         --- End of stack trace from previous location ---&#xD;
+[xUnit.net 00:00:10.02]   Finished:    Needis.Web.Tests&#xD;
+</StdOut>
+    </Output>
+    <RunInfos>
+      <RunInfo computerName="PC-211281116100" outcome="Error" timestamp="2026-12-23T16:21:40.8425560+07:00">
+        <Text>[xUnit.net 00:00:09.35]     Needis.Web.Tests.RoleScopeTests.Admin_cannot_rename_or_deactivate_a_system_role [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="PC-211281116100" outcome="Error" timestamp="2026-12-23T16:21:41.2627365+07:00">
+        <Text>[xUnit.net 00:00:09.77]     Needis.Web.Tests.RoleScopeTests.Admin_cannot_change_permissions_of_a_system_role [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="PC-211281116100" outcome="Error" timestamp="2026-12-23T16:21:41.4901566+07:00">
+        <Text>[xUnit.net 00:00:10.00]     Needis.Web.Tests.RoleScopeTests.Clone_never_hands_out_permissions_the_actor_lacks [FAIL]</Text>
+      </RunInfo>
+    </RunInfos>
+  </ResultSummary>
+</TestRun>

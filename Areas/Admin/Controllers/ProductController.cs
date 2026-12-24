@@ -289,6 +289,9 @@ public class ProductController : Controller
         }
         catch (DbUpdateException)
         {
+            // The failed delete leaves the entity tracked as Deleted; reset it, otherwise the
+            // SaveChanges below would re-issue the DELETE and throw again (unhandled 500).
+            _db.Entry(product).State = EntityState.Unchanged;
             product.IsActive  = false;
             product.UpdatedAt = DateTime.UtcNow;
             await _db.SaveChangesAsync();
@@ -334,48 +337,12 @@ public class ProductController : Controller
 
     private async Task<(bool ok, string error, string path)> SaveImageAsync(IFormFile file)
     {
-        var ext = Path.GetExtension(file.FileName).ToLowerInvariant();
-
-        if (!AllowedImageExtensions.Contains(ext))
-            return (false,
-                $"File type '{ext}' is not allowed. Accepted: jpg, jpeg, png, webp.",
-                string.Empty);
-
-        if (file.Length > MaxImageSize)
-            return (false, "Image size must not exceed 5 MB.", string.Empty);
-
-        var dir = Path.Combine(_env.WebRootPath, "uploads", "products");
-        Directory.CreateDirectory(dir);
-
-        var fileName = $"{Guid.NewGuid()}{ext}";
-        var filePath = Path.Combine(dir, fileName);
-
-        await using var stream = new FileStream(filePath, FileMode.Create);
-        await file.CopyToAsync(stream);
-
-        return (true, string.Empty, $"/uploads/products/{fileName}");
+        return await UploadSecurity.SaveAsync(file, UploadKind.Image, AllowedImageExtensions, MaxImageSize, _env.WebRootPath, "uploads/products", "Image");
     }
 
     private async Task<(bool ok, string error, string path)> SaveBrochureAsync(IFormFile file)
     {
-        var ext = Path.GetExtension(file.FileName).ToLowerInvariant();
-
-        if (!AllowedBrochureExtensions.Contains(ext))
-            return (false, "Only PDF files are allowed for brochures.", string.Empty);
-
-        if (file.Length > MaxBrochureSize)
-            return (false, "Brochure size must not exceed 10 MB.", string.Empty);
-
-        var dir = Path.Combine(_env.WebRootPath, "uploads", "brochures");
-        Directory.CreateDirectory(dir);
-
-        var fileName = $"{Guid.NewGuid()}{ext}";
-        var filePath = Path.Combine(dir, fileName);
-
-        await using var stream = new FileStream(filePath, FileMode.Create);
-        await file.CopyToAsync(stream);
-
-        return (true, string.Empty, $"/uploads/brochures/{fileName}");
+        return await UploadSecurity.SaveAsync(file, UploadKind.Pdf, AllowedBrochureExtensions, MaxBrochureSize, _env.WebRootPath, "uploads/brochures", "Brochure");
     }
 
     private static ProductViewModel MapToViewModel(Product p) => new()

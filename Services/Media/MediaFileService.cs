@@ -1,6 +1,7 @@
 using System.Text.RegularExpressions;
 using Microsoft.EntityFrameworkCore;
 using Needis.Web.Data;
+using Needis.Web.Helpers;
 using Needis.Web.Models;
 
 namespace Needis.Web.Services.Media;
@@ -44,6 +45,13 @@ public class MediaFileService : IMediaFileService
         if (!IsAllowedFile(file, out var error))
             throw new InvalidOperationException(error);
 
+        // Real content validation (signature, structure, dimensions, SVG sanitising) - BUG-011 / BUG-003
+        var allowed = AllowedImageExtensions.Concat(AllowedDocExtensions).ToArray();
+        var isImg   = AllowedImageExtensions.Contains(Path.GetExtension(file.FileName).ToLowerInvariant());
+        var inspect = await UploadSecurity.InspectAsync(file, isImg ? UploadKind.Image : UploadKind.Document, allowed,
+                          isImg ? MaxImageBytes : MaxDocBytes, "File", cancellationToken);
+        if (!inspect.Ok) throw new InvalidOperationException(inspect.Error);
+
         var ext      = Path.GetExtension(file.FileName).ToLowerInvariant();
         var now      = DateTime.UtcNow;
         var subPath  = folder ?? $"media/{now:yyyy/MM}";
@@ -62,10 +70,7 @@ public class MediaFileService : IMediaFileService
         var fileType   = GetFileType(ext, file.ContentType);
         var origName   = SanitizeFileName(Path.GetFileName(file.FileName));
 
-        await using (var stream = new FileStream(physPath, FileMode.CreateNew, FileAccess.Write, FileShare.None))
-        {
-            await file.CopyToAsync(stream, cancellationToken);
-        }
+        await UploadSecurity.WriteAsync(file, inspect, physPath, cancellationToken);
 
         var media = new MediaFile
         {

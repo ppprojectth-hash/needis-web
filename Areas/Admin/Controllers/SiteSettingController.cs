@@ -150,23 +150,6 @@ public class SiteSettingController : Controller
     private async Task<(bool ok, string error, string path)> SaveUploadAsync(
         IFormFile file, string subfolder)
     {
-        var ext = Path.GetExtension(file.FileName).ToLowerInvariant();
-
-        if (!AllowedExtensions.Contains(ext))
-            return (false, $"File type '{ext}' is not allowed. Accepted: jpg, jpeg, png, webp, svg, ico.", string.Empty);
-
-        if (file.Length > MaxFileSize)
-            return (false, "File size must not exceed 2 MB.", string.Empty);
-
-        var dir = Path.Combine(_env.WebRootPath, "uploads", subfolder);
-        Directory.CreateDirectory(dir);
-
-        var fileName = $"{Guid.NewGuid()}{ext}";
-        var filePath = Path.Combine(dir, fileName);
-
-        await using var stream = new FileStream(filePath, FileMode.Create);
-        await file.CopyToAsync(stream);
-
-        return (true, string.Empty, $"/uploads/{subfolder}/{fileName}");
+        return await UploadSecurity.SaveAsync(file, UploadKind.Image, AllowedExtensions, MaxFileSize, _env.WebRootPath, $"uploads/{subfolder}", "Image");
     }
 }

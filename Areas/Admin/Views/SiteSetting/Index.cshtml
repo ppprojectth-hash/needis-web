@@ -284,7 +284,7 @@
                             Logo Image
                         </label>
                         <div id="siteLogoPreviewWrap" class="logo-preview-frame mb-1 @(string.IsNullOrEmpty(Model.LogoUrl) ? "d-none" : "")">
-                            <img id="siteLogoPreview" src="@(Model.LogoUrl ?? "#")" alt="Preview" />
+                            <img id="siteLogoPreview" src="@(Model.LogoUrl ?? "data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==")" alt="Preview" />
                         </div>
                         @if (!string.IsNullOrEmpty(Model.LogoUrl))
                         {
@@ -309,7 +309,7 @@
                             Favicon Image
                         </label>
                         <div id="siteFaviconPreviewWrap" class="mb-1 p-2 border rounded-2 bg-white d-inline-block @(string.IsNullOrEmpty(Model.FaviconUrl) ? "d-none" : "")">
-                            <img id="siteFaviconPreview" src="@(Model.FaviconUrl ?? "#")" alt="Preview"
+                            <img id="siteFaviconPreview" src="@(Model.FaviconUrl ?? "data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==")" alt="Preview"
                                  style="width:32px;height:32px;object-fit:contain" />
                         </div>
                         @if (!string.IsNullOrEmpty(Model.FaviconUrl))

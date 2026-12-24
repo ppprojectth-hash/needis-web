@@ -24,7 +24,7 @@
                 <div class="col-12">
                     <label asp-for="LogoFile" class="form-label fw-medium">Logo Image</label>
                     <div id="brandLogoPreviewWrap" class="admin-upload-preview-frame mb-1 @(string.IsNullOrEmpty(Model.ExistingLogoUrl) ? "d-none" : "")" style="max-width:220px;aspect-ratio:2/1">
-                        <img id="brandLogoPreview" src="@(Model.ExistingLogoUrl ?? "#")" alt="Preview" class="admin-image-preview" />
+                        <img id="brandLogoPreview" src="@(Model.ExistingLogoUrl ?? "data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==")" alt="Preview" class="admin-image-preview" />
                     </div>
                     @if (!string.IsNullOrEmpty(Model.ExistingLogoUrl))
                     {

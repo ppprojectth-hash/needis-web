@@ -3,6 +3,7 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using Needis.Web.Data;
+using Needis.Web.Helpers;
 using Needis.Web.Models;
 using Needis.Web.ViewModels.Admin;
 
@@ -221,26 +222,7 @@ public class CategoryController : Controller
 
     private async Task<(bool ok, string error, string path)> SaveUploadAsync(IFormFile file)
     {
-        var ext = Path.GetExtension(file.FileName).ToLowerInvariant();
-
-        if (!AllowedExtensions.Contains(ext))
-            return (false,
-                $"File type '{ext}' is not allowed. Accepted: jpg, jpeg, png, webp, svg.",
-                string.Empty);
-
-        if (file.Length > MaxFileSize)
-            return (false, "File size must not exceed 2 MB.", string.Empty);
-
-        var dir = Path.Combine(_env.WebRootPath, "uploads", "categories");
-        Directory.CreateDirectory(dir);
-
-        var fileName = $"{Guid.NewGuid()}{ext}";
-        var filePath = Path.Combine(dir, fileName);
-
-        await using var stream = new FileStream(filePath, FileMode.Create);
-        await file.CopyToAsync(stream);
-
-        return (true, string.Empty, $"/uploads/categories/{fileName}");
+        return await UploadSecurity.SaveAsync(file, UploadKind.Image, AllowedExtensions, MaxFileSize, _env.WebRootPath, "uploads/categories", "Image");
     }
 
     private static ProductCategoryViewModel MapToViewModel(ProductCategory c) => new()

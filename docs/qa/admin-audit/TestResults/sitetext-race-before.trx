@@ -1,0 +1,109 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TestRun id="d512bb12-48e4-4f26-81da-43e59ca23223" name="Natcha@PC-211281116100 2026-12-23 15:34:59" runUser="PC-211281116100\Natcha" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
+  <Times creation="2026-12-23T15:34:59.0892924+07:00" queuing="2026-12-23T15:34:59.0892930+07:00" start="2026-12-23T15:32:39.3253686+07:00" finish="2026-12-23T15:34:59.1043081+07:00" />
+  <TestSettings name="default" id="e63be2e6-44d7-4593-a871-3507c83c6236">
+    <Deployment runDeploymentRoot="Natcha_PC-211281116100_2026-12-23_15_34_59" />
+  </TestSettings>
+  <Results>
+    <UnitTestResult executionId="9ff91a1e-d467-417b-9f0f-89a211e4c0a4" testId="0ef0cf02-01b4-fca4-931c-8f0ba36c8d42" testName="Needis.Web.Tests.SiteTextConcurrencyTests.Concurrent_create_of_same_key_yields_one_row_and_no_exception" computerName="PC-211281116100" duration="00:00:11.0095547" startTime="2026-12-23T15:34:58.6258333+07:00" endTime="2026-12-23T15:34:58.6259313+07:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="9ff91a1e-d467-417b-9f0f-89a211e4c0a4">
+      <Output>
+        <ErrorInfo>
+          <Message>Microsoft.EntityFrameworkCore.DbUpdateException : An error occurred while saving the entity changes. See the inner exception for details.&#xD;
+---- Npgsql.PostgresException : 23505: duplicate key value violates unique constraint "IX_SiteTexts_Key"&#xD;
+&#xD;
+DETAIL: Detail redacted as it may contain sensitive data. Specify 'Include Error Detail' in the connection string to include this information.</Message>
+          <StackTrace>   at Microsoft.EntityFrameworkCore.Update.ReaderModificationCommandBatch.ExecuteAsync(IRelationalConnection connection, CancellationToken cancellationToken)&#xD;
+   at Microsoft.EntityFrameworkCore.Update.Internal.BatchExecutor.ExecuteAsync(IEnumerable`1 commandBatches, IRelationalConnection connection, CancellationToken cancellationToken)&#xD;
+   at Microsoft.EntityFrameworkCore.Update.Internal.BatchExecutor.ExecuteAsync(IEnumerable`1 commandBatches, IRelationalConnection connection, CancellationToken cancellationToken)&#xD;
+   at Microsoft.EntityFrameworkCore.Update.Internal.BatchExecutor.ExecuteAsync(IEnumerable`1 commandBatches, IRelationalConnection connection, CancellationToken cancellationToken)&#xD;
+   at Microsoft.EntityFrameworkCore.Storage.RelationalDatabase.SaveChangesAsync(IList`1 entries, CancellationToken cancellationToken)&#xD;
+   at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.StateManager.SaveChangesAsync(IList`1 entriesToSave, CancellationToken cancellationToken)&#xD;
+   at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.StateManager.SaveChangesAsync(StateManager stateManager, Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)&#xD;
+   at Npgsql.EntityFrameworkCore.PostgreSQL.Storage.Internal.NpgsqlExecutionStrategy.ExecuteAsync[TState,TResult](TState state, Func`4 operation, Func`4 verifySucceeded, CancellationToken cancellationToken)&#xD;
+   at Microsoft.EntityFrameworkCore.DbContext.SaveChangesAsync(Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)&#xD;
+   at Microsoft.EntityFrameworkCore.DbContext.SaveChangesAsync(Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)&#xD;
+   at Needis.Web.Areas.Admin.Controllers.SiteTextController.Create(SiteTextViewModel vm) in C:\Users\Natcha\needis-web\Areas\Admin\Controllers\SiteTextController.cs:line 107&#xD;
+   at Needis.Web.Tests.SiteTextConcurrencyTests.&lt;&gt;c__DisplayClass8_0.&lt;&lt;Concurrent_create_of_same_key_yields_one_row_and_no_exception&gt;b__0&gt;d.MoveNext() in C:\Users\Natcha\needis-web\tests\Needis.Web.Tests\SiteTextConcurrencyTests.cs:line 60&#xD;
+--- End of stack trace from previous location ---&#xD;
+   at Needis.Web.Tests.SiteTextConcurrencyTests.&lt;&gt;c__DisplayClass8_0.&lt;&lt;Concurrent_create_of_same_key_yields_one_row_and_no_exception&gt;b__0&gt;d.MoveNext() in C:\Users\Natcha\needis-web\tests\Needis.Web.Tests\SiteTextConcurrencyTests.cs:line 60&#xD;
+--- End of stack trace from previous location ---&#xD;
+   at Needis.Web.Tests.SiteTextConcurrencyTests.Concurrent_create_of_same_key_yields_one_row_and_no_exception() in C:\Users\Natcha\needis-web\tests\Needis.Web.Tests\SiteTextConcurrencyTests.cs:line 57&#xD;
+--- End of stack trace from previous location ---&#xD;
+----- Inner Stack Trace -----&#xD;
+   at Npgsql.Internal.NpgsqlConnector.ReadMessageLong(Boolean async, DataRowLoadingMode dataRowLoadingMode, Boolean readingNotifications, Boolean isReadingPrependedMessage)&#xD;
+   at System.Runtime.CompilerServices.PoolingAsyncValueTaskMethodBuilder`1.StateMachineBox`1.System.Threading.Tasks.Sources.IValueTaskSource&lt;TResult&gt;.GetResult(Int16 token)&#xD;
+   at Npgsql.NpgsqlDataReader.NextResult(Boolean async, Boolean isConsuming, CancellationToken cancellationToken)&#xD;
+   at Npgsql.NpgsqlDataReader.NextResult(Boolean async, Boolean isConsuming, CancellationToken cancellationToken)&#xD;
+   at Npgsql.NpgsqlCommand.ExecuteReader(Boolean async, CommandBehavior behavior, CancellationToken cancellationToken)&#xD;
+   at Npgsql.NpgsqlCommand.ExecuteReader(Boolean async, CommandBehavior behavior, CancellationToken cancellationToken)&#xD;
+   at Npgsql.NpgsqlCommand.ExecuteDbDataReaderAsync(CommandBehavior behavior, CancellationToken cancellationToken)&#xD;
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)&#xD;
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)&#xD;
+   at Microsoft.EntityFrameworkCore.Update.ReaderModificationCommandBatch.ExecuteAsync(IRelationalConnection connection, CancellationToken cancellationToken)</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+  </Results>
+  <TestDefinitions>
+    <UnitTest name="Needis.Web.Tests.SiteTextConcurrencyTests.Concurrent_create_of_same_key_yields_one_row_and_no_exception" storage="c:\users\natcha\appdata\local\temp\claude\s\287262922205\scratchpad\bin\debug\net10.0\needis.web.tests.dll" id="0ef0cf02-01b4-fca4-931c-8f0ba36c8d42">
+      <Execution id="9ff91a1e-d467-417b-9f0f-89a211e4c0a4" />
+      <TestMethod codeBase="C:\Users\Natcha\AppData\Local\Temp\claude\s\287262922205\scratchpad\bin\Debug\net10.0\Needis.Web.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Needis.Web.Tests.SiteTextConcurrencyTests" name="Concurrent_create_of_same_key_yields_one_row_and_no_exception" />
+    </UnitTest>
+  </TestDefinitions>
+  <TestEntries>
+    <TestEntry testId="0ef0cf02-01b4-fca4-931c-8f0ba36c8d42" executionId="9ff91a1e-d467-417b-9f0f-89a211e4c0a4" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+  </TestEntries>
+  <TestLists>
+    <TestList name="Results Not in a List" id="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestList name="All Loaded Results" id="19431567-8539-422a-85d7-44ee4e166bda" />
+  </TestLists>
+  <ResultSummary outcome="Failed">
+    <Counters total="1" executed="1" passed="0" failed="1" error="0" timeout="0" aborted="0" inconclusive="0" passedButRunAborted="0" notRunnable="0" notExecuted="0" disconnected="0" warning="0" completed="0" inProgress="0" pending="0" />
+    <Output>
+      <StdOut>[xUnit.net 00:00:00.03] xUnit.net VSTest Adapter v2.8.2+699d445a1a (64-bit .NET 10.0.16)&#xD;
+[xUnit.net 00:00:02.10]   Discovering: Needis.Web.Tests&#xD;
+[xUnit.net 00:00:03.41]   Discovered:  Needis.Web.Tests&#xD;
+[xUnit.net 00:00:03.45]   Starting:    Needis.Web.Tests&#xD;
+[xUnit.net 00:02:13.81]       Microsoft.EntityFrameworkCore.DbUpdateException : An error occurred while saving the entity changes. See the inner exception for details.&#xD;
+[xUnit.net 00:02:13.81]       ---- Npgsql.PostgresException : 23505: duplicate key value violates unique constraint "IX_SiteTexts_Key"&#xD;
+[xUnit.net 00:02:13.81]       &#xD;
+[xUnit.net 00:02:13.81]       DETAIL: Detail redacted as it may contain sensitive data. Specify 'Include Error Detail' in the connection string to include this information.&#xD;
+[xUnit.net 00:02:13.81]       Stack Trace:&#xD;
+[xUnit.net 00:02:13.81]            at Microsoft.EntityFrameworkCore.Update.ReaderModificationCommandBatch.ExecuteAsync(IRelationalConnection connection, CancellationToken cancellationToken)&#xD;
+[xUnit.net 00:02:13.81]            at Microsoft.EntityFrameworkCore.Update.Internal.BatchExecutor.ExecuteAsync(IEnumerable`1 commandBatches, IRelationalConnection connection, CancellationToken cancellationToken)&#xD;
+[xUnit.net 00:02:13.81]            at Microsoft.EntityFrameworkCore.Update.Internal.BatchExecutor.ExecuteAsync(IEnumerable`1 commandBatches, IRelationalConnection connection, CancellationToken cancellationToken)&#xD;
+[xUnit.net 00:02:13.81]            at Microsoft.EntityFrameworkCore.Update.Internal.BatchExecutor.ExecuteAsync(IEnumerable`1 commandBatches, IRelationalConnection connection, CancellationToken cancellationToken)&#xD;
+[xUnit.net 00:02:13.81]            at Microsoft.EntityFrameworkCore.Storage.RelationalDatabase.SaveChangesAsync(IList`1 entries, CancellationToken cancellationToken)&#xD;
+[xUnit.net 00:02:13.81]            at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.StateManager.SaveChangesAsync(IList`1 entriesToSave, CancellationToken cancellationToken)&#xD;
+[xUnit.net 00:02:13.81]            at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.StateManager.SaveChangesAsync(StateManager stateManager, Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)&#xD;
+[xUnit.net 00:02:13.81]            at Npgsql.EntityFrameworkCore.PostgreSQL.Storage.Internal.NpgsqlExecutionStrategy.ExecuteAsync[TState,TResult](TState state, Func`4 operation, Func`4 verifySucceeded, CancellationToken cancellationToken)&#xD;
+[xUnit.net 00:02:13.81]            at Microsoft.EntityFrameworkCore.DbContext.SaveChangesAsync(Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)&#xD;
+[xUnit.net 00:02:13.81]            at Microsoft.EntityFrameworkCore.DbContext.SaveChangesAsync(Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)&#xD;
+[xUnit.net 00:02:13.81]         C:\Users\Natcha\needis-web\Areas\Admin\Controllers\SiteTextController.cs(107,0): at Needis.Web.Areas.Admin.Controllers.SiteTextController.Create(SiteTextViewModel vm)&#xD;
+[xUnit.net 00:02:13.81]         C:\Users\Natcha\needis-web\tests\Needis.Web.Tests\SiteTextConcurrencyTests.cs(60,0): at Needis.Web.Tests.SiteTextConcurrencyTests.&lt;&gt;c__DisplayClass8_0.&lt;&lt;Concurrent_create_of_same_key_yields_one_row_and_no_exception&gt;b__0&gt;d.MoveNext()&#xD;
+[xUnit.net 00:02:13.81]         --- End of stack trace from previous location ---&#xD;
+[xUnit.net 00:02:13.81]         C:\Users\Natcha\needis-web\tests\Needis.Web.Tests\SiteTextConcurrencyTests.cs(60,0): at Needis.Web.Tests.SiteTextConcurrencyTests.&lt;&gt;c__DisplayClass8_0.&lt;&lt;Concurrent_create_of_same_key_yields_one_row_and_no_exception&gt;b__0&gt;d.MoveNext()&#xD;
+[xUnit.net 00:02:13.81]         --- End of stack trace from previous location ---&#xD;
+[xUnit.net 00:02:13.81]         C:\Users\Natcha\needis-web\tests\Needis.Web.Tests\SiteTextConcurrencyTests.cs(57,0): at Needis.Web.Tests.SiteTextConcurrencyTests.Concurrent_create_of_same_key_yields_one_row_and_no_exception()&#xD;
+[xUnit.net 00:02:13.81]         --- End of stack trace from previous location ---&#xD;
+[xUnit.net 00:02:13.81]         ----- Inner Stack Trace -----&#xD;
+[xUnit.net 00:02:13.81]            at Npgsql.Internal.NpgsqlConnector.ReadMessageLong(Boolean async, DataRowLoadingMode dataRowLoadingMode, Boolean readingNotifications, Boolean isReadingPrependedMessage)&#xD;
+[xUnit.net 00:02:13.81]            at System.Runtime.CompilerServices.PoolingAsyncValueTaskMethodBuilder`1.StateMachineBox`1.System.Threading.Tasks.Sources.IValueTaskSource&lt;TResult&gt;.GetResult(Int16 token)&#xD;
+[xUnit.net 00:02:13.81]            at Npgsql.NpgsqlDataReader.NextResult(Boolean async, Boolean isConsuming, CancellationToken cancellationToken)&#xD;
+[xUnit.net 00:02:13.81]            at Npgsql.NpgsqlDataReader.NextResult(Boolean async, Boolean isConsuming, CancellationToken cancellationToken)&#xD;
+[xUnit.net 00:02:13.81]            at Npgsql.NpgsqlCommand.ExecuteReader(Boolean async, CommandBehavior behavior, CancellationToken cancellationToken)&#xD;
+[xUnit.net 00:02:13.81]            at Npgsql.NpgsqlCommand.ExecuteReader(Boolean async, CommandBehavior behavior, CancellationToken cancellationToken)&#xD;
+[xUnit.net 00:02:13.81]            at Npgsql.NpgsqlCommand.ExecuteDbDataReaderAsync(CommandBehavior behavior, CancellationToken cancellationToken)&#xD;
+[xUnit.net 00:02:13.81]            at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)&#xD;
+[xUnit.net 00:02:13.81]            at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)&#xD;
+[xUnit.net 00:02:13.81]            at Microsoft.EntityFrameworkCore.Update.ReaderModificationCommandBatch.ExecuteAsync(IRelationalConnection connection, CancellationToken cancellationToken)&#xD;
+[xUnit.net 00:02:13.91]   Finished:    Needis.Web.Tests&#xD;
+</StdOut>
+    </Output>
+    <RunInfos>
+      <RunInfo computerName="PC-211281116100" outcome="Error" timestamp="2026-12-23T15:34:58.6128046+07:00">
+        <Text>[xUnit.net 00:02:13.80]     Needis.Web.Tests.SiteTextConcurrencyTests.Concurrent_create_of_same_key_yields_one_row_and_no_exception [FAIL]</Text>
+      </RunInfo>
+    </RunInfos>
+  </ResultSummary>
+</TestRun>

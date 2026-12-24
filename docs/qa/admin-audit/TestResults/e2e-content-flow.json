@@ -1,0 +1,102 @@
+[
+  {
+    "name": "Category created (DB)",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "Duplicate category slug rejected",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "Product created (DB)",
+    "ok": true,
+    "detail": "id 3"
+  },
+  {
+    "name": "Active product visible on public list",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "Public detail page opens",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "Inactive product hidden from public list",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "Inactive product detail returns 404",
+    "ok": true,
+    "detail": "status 404"
+  },
+  {
+    "name": "Edit reflected on public site (no stale cache)",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "Add-to-quotation button present",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "Quotation saved in DB with status New",
+    "ok": true,
+    "detail": "QR-20261224-0002|New"
+  },
+  {
+    "name": "Quotation has the product item",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "Admin status update persisted",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "Submitted cart flagged IsSubmitted",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "Visitor cart is empty after submit",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "Contact message stored",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "Contact message listed in admin",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "Invalid contact form not stored",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "Deleted product gone from public list",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "Deleted product detail 404",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "Referenced product deactivated, not orphaning quotation",
+    "ok": true,
+    "detail": ""
+  }
+]

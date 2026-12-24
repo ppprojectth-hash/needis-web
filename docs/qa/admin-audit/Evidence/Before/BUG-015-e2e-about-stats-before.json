@@ -1,0 +1,67 @@
+[
+  {
+    "name": "Auto: Global Brands = DB count of active global brands",
+    "ok": true,
+    "detail": "0+ vs 0"
+  },
+  {
+    "name": "Auto: Expert Staff = DB count of active experts",
+    "ok": true,
+    "detail": "0+ vs 0"
+  },
+  {
+    "name": "Auto: Instruments Delivered = sum of counted sales",
+    "ok": true,
+    "detail": "0+ vs 0"
+  },
+  {
+    "name": "Auto card: Manual Value is disabled and explained in the form",
+    "ok": false,
+    "detail": "disabled=false hint=0"
+  },
+  {
+    "name": "Auto card: server rejects a Manual Value that would be silently ignored",
+    "ok": false,
+    "detail": "db ->77, message shown=false"
+  },
+  {
+    "name": "Manual card persisted (DB)",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "Manual card shows 25/7 on public About (EN)",
+    "ok": true,
+    "detail": "[\"0+\",\"0+\",\"0+\",\"25/7\"]"
+  },
+  {
+    "name": "Manual card shows 25/7 on public About (TH) with Thai label",
+    "ok": true,
+    "detail": "[{\"v\":\"0+\",\"l\":\"แบรนด์ระดับโลก\"},{\"v\":\"0+\",\"l\":\"บุคลากรผู้เชี่ยวชาญ\"},{\"v\":\"0+\",\"l\":\"เครื่องมือที่จำหน่ายแล้ว\"},{\"v\":\"25/7\",\"l\":\"ซัพพอร์ตเทคนิค\"}]"
+  },
+  {
+    "name": "Invalid Manual Value \"-5\" rejected without server error",
+    "ok": false,
+    "detail": "status 200"
+  },
+  {
+    "name": "Invalid Manual Value \"2000000000\" rejected without server error",
+    "ok": false,
+    "detail": "status 200"
+  },
+  {
+    "name": "Invalid Manual Value \"1.5\" rejected without server error",
+    "ok": false,
+    "detail": "status 200"
+  },
+  {
+    "name": "Restored original value",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "Brand partner available to test auto source (data)",
+    "ok": false,
+    "detail": "NOT_TESTED: no global brand in DB"
+  }
+]

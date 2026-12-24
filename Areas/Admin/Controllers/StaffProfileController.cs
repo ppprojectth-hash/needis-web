@@ -53,6 +53,7 @@ public class StaffProfileController : Controller
     }
 
     [HttpGet]
+    [RequirePermission("About.Edit")]
     public IActionResult Create()
     {
         ViewData["Title"] = "Add Staff Profile";
@@ -66,6 +67,7 @@ public class StaffProfileController : Controller
     }
 
     [HttpPost, ValidateAntiForgeryToken]
+    [RequirePermission("About.Edit")]
     public async Task<IActionResult> Create(StaffProfileViewModel vm)
     {
         ViewData["Title"] = "Add Staff Profile";
@@ -139,6 +141,7 @@ public class StaffProfileController : Controller
     }
 
     [HttpGet]
+    [RequirePermission("About.Edit")]
     public async Task<IActionResult> Edit(int id)
     {
         ViewData["Title"] = "Edit Staff Profile";
@@ -178,6 +181,7 @@ public class StaffProfileController : Controller
     }
 
     [HttpPost, ValidateAntiForgeryToken]
+    [RequirePermission("About.Edit")]
     public async Task<IActionResult> Edit(int id, StaffProfileViewModel vm)
     {
         ViewData["Title"] = "Edit Staff Profile";
@@ -244,6 +248,7 @@ public class StaffProfileController : Controller
     }
 
     [HttpPost, ValidateAntiForgeryToken]
+    [RequirePermission("About.Edit")]
     public async Task<IActionResult> Delete(int id)
     {
         var entity = await _db.StaffProfiles.FindAsync(id);
@@ -270,23 +275,8 @@ public class StaffProfileController : Controller
 
     private async Task<(bool ok, string error, string path, string name)> SavePdfAsync(IFormFile file)
     {
-        var ext = Path.GetExtension(file.FileName).ToLowerInvariant();
-        if (!AllowedPdfExtensions.Contains(ext))
-            return (false, "Only PDF files are allowed.", string.Empty, string.Empty);
-
-        if (file.Length > MaxPdfBytes)
-            return (false, "PDF size must not exceed 20 MB.", string.Empty, string.Empty);
-
-        var dir = Path.Combine(_env.WebRootPath, "uploads", "staff-profiles", "pdfs");
-        Directory.CreateDirectory(dir);
-
-        var fileName = $"{Guid.NewGuid()}.pdf";
-        var filePath = Path.Combine(dir, fileName);
-
-        await using var stream = new FileStream(filePath, FileMode.Create);
-        await file.CopyToAsync(stream);
-
-        var originalName = Path.GetFileNameWithoutExtension(file.FileName);
-        return (true, string.Empty, $"/uploads/staff-profiles/pdfs/{fileName}", originalName);
+        var r = await UploadSecurity.SaveAsync(file, UploadKind.Pdf, AllowedPdfExtensions, MaxPdfBytes, _env.WebRootPath, "uploads/staff-profiles/pdfs", "PDF");
+        if (!r.Ok) return (false, r.Error, string.Empty, string.Empty);
+        return (true, string.Empty, r.Path, Path.GetFileNameWithoutExtension(file.FileName));
     }
 }

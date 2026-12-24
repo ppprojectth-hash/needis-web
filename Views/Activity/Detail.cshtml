@@ -7,7 +7,7 @@
     var act        = Model.Activity;
     var bannerUrl  = act.BannerImageUrl ?? act.CoverImageUrl;
     var heroTitle  = L(act.ActivityTitleTH, act.ActivityTitleEN);
-    var heroSub    = L(act.ShortDescriptionTH, act.ShortDescriptionEN);
+    var heroSub    = RichContentSvc.ToPlainText(L(act.ShortDescriptionTH, act.ShortDescriptionEN));
     var actDate    = (act.PublishedDate ?? act.ActivityDate)?.ToString("dd MMM yyyy") ?? "";
     var location   = L(act.LocationTH, act.LocationEN);
     var metaTitle  = L(act.MetaTitleTH, act.MetaTitleEN) is { Length: > 0 } mt ? mt : heroTitle;
@@ -150,7 +150,7 @@
                     else if (blk.BlockType == "quote")
                     {
                         <blockquote class="activity-block-quote">
-                            @if (!string.IsNullOrEmpty(bContent)) { @bContent }
+                            @if (!string.IsNullOrEmpty(bContent)) { @RichContentSvc.ToPlainText(bContent) }
                             @if (!string.IsNullOrEmpty(bTitle))
                             {
                                 <div class="quote-source">— @bTitle</div>
@@ -267,7 +267,7 @@
                         }
                         @if (!string.IsNullOrEmpty(bContent))
                         {
-                            <div class="activity-block-text">@bContent</div>
+                            <div class="activity-block-text rich-content">@Html.Raw(RichContentSvc.ToSafeHtml(bContent))</div>
                         }
                     }
                 </div>

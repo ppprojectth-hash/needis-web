@@ -140,6 +140,7 @@ public class QuotationRequestController : Controller
 
     [HttpPost]
     [ValidateAntiForgeryToken]
+    [RequirePermission("Quotation.Edit")]
     public async Task<IActionResult> UpdateStatus(int id, string status, string? adminRemark)
     {
         if (!ValidStatuses.Contains(status))

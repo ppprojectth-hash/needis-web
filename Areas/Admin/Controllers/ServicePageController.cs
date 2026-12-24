@@ -43,6 +43,7 @@ public class ServicePageController : Controller
     // ── Create ───────────────────────────────────────────────────────────────
 
     [HttpGet]
+    [RequirePermission("Service.Edit")]
     public IActionResult Create()
     {
         ViewData["Title"] = "Create Service Page Setting";
@@ -50,6 +51,7 @@ public class ServicePageController : Controller
     }
 
     [HttpPost, ValidateAntiForgeryToken]
+    [RequirePermission("Service.Edit")]
     public async Task<IActionResult> Create(ServicePageViewModel vm)
     {
         ViewData["Title"] = "Create Service Page Setting";
@@ -95,6 +97,7 @@ public class ServicePageController : Controller
     // ── Edit ─────────────────────────────────────────────────────────────────
 
     [HttpGet]
+    [RequirePermission("Service.Edit")]
     public async Task<IActionResult> Edit(int id)
     {
         ViewData["Title"] = "Edit Service Page Setting";
@@ -118,6 +121,7 @@ public class ServicePageController : Controller
     }
 
     [HttpPost, ValidateAntiForgeryToken]
+    [RequirePermission("Service.Edit")]
     public async Task<IActionResult> Edit(int id, ServicePageViewModel vm)
     {
         ViewData["Title"] = "Edit Service Page Setting";
@@ -161,6 +165,7 @@ public class ServicePageController : Controller
     // ── Delete ───────────────────────────────────────────────────────────────
 
     [HttpPost, ValidateAntiForgeryToken]
+    [RequirePermission("Service.Edit")]
     public async Task<IActionResult> Delete(int id)
     {
         var entity = await _db.ServicePages.FindAsync(id);

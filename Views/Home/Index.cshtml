@@ -408,7 +408,7 @@ else
                 @foreach (var (cat, catIdx) in Model.Categories.Take(8).Select((c, i) => (c, i)))
                 {
                     var catName = L(cat.NameTH, cat.NameEN);
-                    var catDesc = L(cat.ShortDescriptionTH, cat.ShortDescriptionEN);
+                    var catDesc = RichContentSvc.ToPlainText(L(cat.ShortDescriptionTH, cat.ShortDescriptionEN));
                     var delay   = catIdx switch { 1 => "reveal-delay-1", 2 => "reveal-delay-2", 3 => "reveal-delay-3", _ => "" };
 
                     <div class="col-xl-3 col-lg-4 col-md-6 reveal @delay">
@@ -494,7 +494,7 @@ else
                 @foreach (var (svc, sIdx) in Model.FeaturedServices.Select((s, i) => (s, i)))
                 {
                     var sName = L(svc.ServiceNameTH, svc.ServiceNameEN);
-                    var sDesc = L(svc.ShortDescriptionTH, svc.ShortDescriptionEN);
+                    var sDesc = RichContentSvc.ToPlainText(L(svc.ShortDescriptionTH, svc.ShortDescriptionEN));
                     var sDelay = sIdx switch { 1 => "reveal-delay-1", 2 => "reveal-delay-2", 3 => "reveal-delay-3", _ => "" };
                     var sIcon = (!string.IsNullOrEmpty(svc.IconUrl) && !svc.IconUrl.Contains('/'))
                                 ? svc.IconUrl : svcIcons[sIdx % svcIcons.Length];
@@ -602,7 +602,7 @@ else
                 @foreach (var (act, aIdx) in Model.LatestActivities.Select((a, i) => (a, i)))
                 {
                     var aTitle   = L(act.ActivityTitleTH, act.ActivityTitleEN);
-                    var aDesc    = L(act.ShortDescriptionTH, act.ShortDescriptionEN);
+                    var aDesc    = RichContentSvc.ToPlainText(L(act.ShortDescriptionTH, act.ShortDescriptionEN));
                     var aDate    = act.ActivityDate ?? act.PublishedDate ?? act.CreatedAt;
                     var aDelay   = aIdx switch { 1 => "reveal-delay-1", 2 => "reveal-delay-2", _ => "" };
 

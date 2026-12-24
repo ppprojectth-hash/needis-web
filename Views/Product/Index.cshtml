@@ -48,7 +48,7 @@
         <h1 class="text-white fw-bold mb-1">@pageTitle</h1>
         @if (Model.SelectedCategory != null)
         {
-            var desc = L(Model.SelectedCategory.ShortDescriptionTH, Model.SelectedCategory.ShortDescriptionEN);
+            var desc = RichContentSvc.ToPlainText(L(Model.SelectedCategory.ShortDescriptionTH, Model.SelectedCategory.ShortDescriptionEN));
             if (!string.IsNullOrEmpty(desc))
             {
                 <p class="text-white-50 mb-0">@desc</p>

@@ -52,7 +52,7 @@ public class UsageStatisticController : Controller
         var avgMs   = total > 0 ? logs.Average(x => x.DurationMs) : 0.0;
 
         var daily = logs
-            .GroupBy(x => DateOnly.FromDateTime(x.AccessedAt))
+            .GroupBy(x => DateOnly.FromDateTime(BangkokTimeHelper.ToBangkok(x.AccessedAt)))
             .OrderByDescending(g => g.Key)
             .Select(g => new DailyUsageItemViewModel
             {

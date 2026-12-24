@@ -41,6 +41,7 @@ public class AboutHistoryController : Controller
     }
 
     [HttpGet]
+    [RequirePermission("About.Edit")]
     public IActionResult Create()
     {
         ViewData["Title"] = "Add History Event";
@@ -53,6 +54,7 @@ public class AboutHistoryController : Controller
     }
 
     [HttpPost, ValidateAntiForgeryToken]
+    [RequirePermission("About.Edit")]
     public async Task<IActionResult> Create(AboutHistoryViewModel vm)
     {
         ViewData["Title"] = "Add History Event";
@@ -86,6 +88,7 @@ public class AboutHistoryController : Controller
     }
 
     [HttpGet]
+    [RequirePermission("About.Edit")]
     public async Task<IActionResult> Edit(int id)
     {
         ViewData["Title"] = "Edit History Event";
@@ -108,6 +111,7 @@ public class AboutHistoryController : Controller
     }
 
     [HttpPost, ValidateAntiForgeryToken]
+    [RequirePermission("About.Edit")]
     public async Task<IActionResult> Edit(int id, AboutHistoryViewModel vm)
     {
         ViewData["Title"] = "Edit History Event";
@@ -141,6 +145,7 @@ public class AboutHistoryController : Controller
     }
 
     [HttpPost, ValidateAntiForgeryToken]
+    [RequirePermission("About.Edit")]
     public async Task<IActionResult> Delete(int id)
     {
         var entity = await _db.AboutCompanyHistories.FindAsync(id);

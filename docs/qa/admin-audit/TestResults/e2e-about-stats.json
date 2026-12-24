@@ -1,0 +1,102 @@
+[
+  {
+    "name": "Auto: Global Brands = DB count of active global brands",
+    "ok": true,
+    "detail": "1+ vs 1"
+  },
+  {
+    "name": "Auto: Expert Staff = DB count of active experts",
+    "ok": true,
+    "detail": "0+ vs 0"
+  },
+  {
+    "name": "Auto: Instruments Delivered = sum of counted sales",
+    "ok": true,
+    "detail": "0+ vs 0"
+  },
+  {
+    "name": "Auto card: Manual Value is disabled and explained in the form",
+    "ok": true,
+    "detail": "disabled=true hint=1"
+  },
+  {
+    "name": "Auto card: server rejects a Manual Value that would be silently ignored",
+    "ok": true,
+    "detail": "db ->, message shown=true"
+  },
+  {
+    "name": "Manual card persisted (DB)",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "Manual card shows 25/7 on public About (EN)",
+    "ok": true,
+    "detail": "[\"1+\",\"0+\",\"0+\",\"25/7\"]"
+  },
+  {
+    "name": "Manual card shows 25/7 on public About (TH) with Thai label",
+    "ok": true,
+    "detail": "[{\"v\":\"1+\",\"l\":\"แบรนด์ระดับโลก\"},{\"v\":\"0+\",\"l\":\"บุคลากรผู้เชี่ยวชาญ\"},{\"v\":\"0+\",\"l\":\"เครื่องมือที่จำหน่ายแล้ว\"},{\"v\":\"25/7\",\"l\":\"ซัพพอร์ตเทคนิค\"}]"
+  },
+  {
+    "name": "Switching Value mode to Manual enables the value field",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "Mode + value persisted (DB)",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "Manual mode shows 50+ (EN), suffix preserved",
+    "ok": true,
+    "detail": "50+"
+  },
+  {
+    "name": "Manual mode shows 50+ (TH)",
+    "ok": true,
+    "detail": "50+"
+  },
+  {
+    "name": "Switching back to Automatic clears the manual value (DB)",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "Automatic again equals live DB count",
+    "ok": true,
+    "detail": "1+"
+  },
+  {
+    "name": "Invalid Manual Value \"-5\" shows a message and is not saved",
+    "ok": true,
+    "detail": "message: *  * *  Manual Value must be a whole number between 0 and 999,999,999."
+  },
+  {
+    "name": "Invalid Manual Value \"2000000000\" shows a message and is not saved",
+    "ok": true,
+    "detail": "message: *  * *  Manual Value must be a whole number between 0 and 999,999,999."
+  },
+  {
+    "name": "Invalid Manual Value \"1.5\" shows a message and is not saved",
+    "ok": true,
+    "detail": "message: *  * *  The value '1.5' is not valid for ManualValue."
+  },
+  {
+    "name": "Restored original value",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "Un-flagging a brand as Global lowers Global Brands count by 1",
+    "ok": true,
+    "detail": "0+"
+  },
+  {
+    "name": "Re-flagging restores the count",
+    "ok": true,
+    "detail": "1+"
+  }
+]

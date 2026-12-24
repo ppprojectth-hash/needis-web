@@ -2,6 +2,7 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using Needis.Web.Data;
+using Needis.Web.Helpers;
 using Needis.Web.Models;
 using Needis.Web.ViewModels.Admin;
 
@@ -236,50 +237,17 @@ public class BannerController : Controller
 
     private async Task<(bool ok, string error, string path)> SaveImageAsync(IFormFile file)
     {
-        var ext = Path.GetExtension(file.FileName).ToLowerInvariant();
-        if (!AllowedImageExtensions.Contains(ext))
-            return (false, $"Image type '{ext}' not allowed. Accepted: jpg, jpeg, png, webp, svg.", "");
-        if (file.Length > MaxImageSize)
-            return (false, "Image must not exceed 5 MB.", "");
-
-        var dir = Path.Combine(_env.WebRootPath, "uploads", "banners");
-        Directory.CreateDirectory(dir);
-        var fileName = $"{Guid.NewGuid()}{ext}";
-        await using var stream = new FileStream(Path.Combine(dir, fileName), FileMode.Create);
-        await file.CopyToAsync(stream);
-        return (true, "", $"/uploads/banners/{fileName}");
+        return await UploadSecurity.SaveAsync(file, UploadKind.Image, AllowedImageExtensions, MaxImageSize, _env.WebRootPath, "uploads/banners", "Image");
     }
 
     private async Task<(bool ok, string error, string path)> SaveMobileImageAsync(IFormFile file)
     {
-        var ext = Path.GetExtension(file.FileName).ToLowerInvariant();
-        if (!AllowedImageExtensions.Contains(ext))
-            return (false, $"Mobile image type '{ext}' not allowed. Accepted: jpg, jpeg, png, webp.", "");
-        if (file.Length > MaxImageSize)
-            return (false, "Mobile image must not exceed 5 MB.", "");
-
-        var dir = Path.Combine(_env.WebRootPath, "uploads", "banners", "mobile");
-        Directory.CreateDirectory(dir);
-        var fileName = $"{Guid.NewGuid()}{ext}";
-        await using var stream = new FileStream(Path.Combine(dir, fileName), FileMode.Create);
-        await file.CopyToAsync(stream);
-        return (true, "", $"/uploads/banners/mobile/{fileName}");
+        return await UploadSecurity.SaveAsync(file, UploadKind.Image, AllowedImageExtensions, MaxImageSize, _env.WebRootPath, "uploads/banners/mobile", "Mobile image");
     }
 
     private async Task<(bool ok, string error, string path)> SaveVideoAsync(IFormFile file, string subFolder = "videos")
     {
-        var ext = Path.GetExtension(file.FileName).ToLowerInvariant();
-        if (!AllowedVideoExtensions.Contains(ext))
-            return (false, $"Video type '{ext}' not allowed. Accepted: mp4, webm, mov.", "");
-        if (file.Length > MaxVideoSize)
-            return (false, "Video must not exceed 50 MB.", "");
-
-        var dir = Path.Combine(_env.WebRootPath, "uploads", "banners", subFolder);
-        Directory.CreateDirectory(dir);
-        var fileName = $"{Guid.NewGuid()}{ext}";
-        await using var stream = new FileStream(Path.Combine(dir, fileName), FileMode.Create);
-        await file.CopyToAsync(stream);
-        return (true, "", $"/uploads/banners/{subFolder}/{fileName}");
+        return await UploadSecurity.SaveAsync(file, UploadKind.Video, AllowedVideoExtensions, MaxVideoSize, _env.WebRootPath, $"uploads/banners/{subFolder}", "Video");
     }
 
     private static HomeBannerViewModel MapToViewModel(HomeBanner b) => new()

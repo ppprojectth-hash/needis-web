@@ -2,9 +2,9 @@
 @using Needis.Web.Helpers
 @{
     var lang     = ViewData["CurrentLanguage"] as string ?? "EN";
-    var title    = lang == "TH" && !string.IsNullOrEmpty(Model.TitleTH) ? Model.TitleTH : Model.TitleEN;
-    var desc     = lang == "TH" && !string.IsNullOrEmpty(Model.DescriptionTH) ? Model.DescriptionTH : Model.DescriptionEN;
-    var btnText  = lang == "TH" && !string.IsNullOrEmpty(Model.ButtonTextTH) ? Model.ButtonTextTH : Model.ButtonTextEN;
+    var title    = lang.Equals("th", StringComparison.OrdinalIgnoreCase) && !string.IsNullOrEmpty(Model.TitleTH) ? Model.TitleTH : Model.TitleEN;
+    var desc     = lang.Equals("th", StringComparison.OrdinalIgnoreCase) && !string.IsNullOrEmpty(Model.DescriptionTH) ? Model.DescriptionTH : Model.DescriptionEN;
+    var btnText  = lang.Equals("th", StringComparison.OrdinalIgnoreCase) && !string.IsNullOrEmpty(Model.ButtonTextTH) ? Model.ButtonTextTH : Model.ButtonTextEN;
     // Only ever treat the link as usable when it passes the safe-URL check (rejects
     // javascript:, data:, vbscript:, etc.) — an unsafe or empty LinkUrl means no CTA.
     var hasLink  = UrlSafetyHelper.IsSafeLinkUrl(Model.LinkUrl);

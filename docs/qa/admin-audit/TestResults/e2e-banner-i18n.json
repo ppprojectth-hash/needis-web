@@ -1,0 +1,62 @@
+[
+  {
+    "name": "Non-image upload rejected (.txt as image)",
+    "ok": true,
+    "detail": "http://127.0.0.1:5298/Admin/Banner/Create"
+  },
+  {
+    "name": "BUG-011: non-image bytes with .png extension are rejected",
+    "ok": true,
+    "detail": "banners stored: 0"
+  },
+  {
+    "name": "Banner created with image path (DB)",
+    "ok": true,
+    "detail": "6|/uploads/banners/32bde040e1eb44acad589964d8b89a75.png"
+  },
+  {
+    "name": "Uploaded image served 200 as image/*",
+    "ok": true,
+    "detail": "200 image/png"
+  },
+  {
+    "name": "Active banner on public home (EN title)",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "Thai language shows Thai title",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "Language switch ignores external returnUrl (no open redirect)",
+    "ok": true,
+    "detail": "http://127.0.0.1:5298/"
+  },
+  {
+    "name": "Unsupported language does not break site",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "Inactive banner hidden",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "Expired banner (EndDate 5 days ago) hidden",
+    "ok": true,
+    "detail": "EndDate 2026-12-19 07:00:00+07"
+  },
+  {
+    "name": "Not-yet-started banner hidden",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "Banner deleted from DB",
+    "ok": true,
+    "detail": ""
+  }
+]

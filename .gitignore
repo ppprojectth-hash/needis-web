@@ -33,3 +33,4 @@ docker-compose.override.yml
 
 # Local docker compose only
 docker-compose.yml
+node_modules/

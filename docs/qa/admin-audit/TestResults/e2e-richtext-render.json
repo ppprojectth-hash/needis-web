@@ -1,0 +1,97 @@
+[
+  {
+    "name": "Activity saved",
+    "ok": true,
+    "detail": "8|<p>Short <strong>bold</strong> &amp; Tom &lt;3 RT953510</p>"
+  },
+  {
+    "name": "Save-time sanitisation: <script> never reaches the database",
+    "ok": true,
+    "detail": "8|<p>Short <strong>bold</strong> &amp; Tom &lt;3 RT953510</p>"
+  },
+  {
+    "name": "[en] Listing card shows clean text",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "[en] Listing card has no visible raw tags",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "[en] Script from content not executed",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "[en] Detail hero/subtitle has no visible raw tags",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "[th] Listing card shows clean text",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "[th] Listing card has no visible raw tags",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "[th] Script from content not executed",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "[th] Detail hero/subtitle has no visible raw tags",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "Home page shows no visible raw tags",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "Service saved",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "Service text clean on /Services",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "Service text clean on /",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "Service text clean on /Services/Detail/rt-svc-rt953510",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "Service excerpt text visible on /Services",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "Category saved",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "Category text clean on /Product?category=rt-cat-rt953510",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "Category text clean on /",
+    "ok": true,
+    "detail": ""
+  }
+]

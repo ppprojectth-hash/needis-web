@@ -1,0 +1,112 @@
+[
+  {
+    "name": "Banner rejects MZ executable as .png",
+    "ok": true,
+    "detail": "rows=0"
+  },
+  {
+    "name": "Banner rejects HTML as .png",
+    "ok": true,
+    "detail": "rows=0"
+  },
+  {
+    "name": "Banner rejects truncated PNG",
+    "ok": true,
+    "detail": "rows=0"
+  },
+  {
+    "name": "Banner rejects double extension .php.png",
+    "ok": true,
+    "detail": "rows=0"
+  },
+  {
+    "name": "Banner rejects SVG with DOCTYPE/entity",
+    "ok": true,
+    "detail": "rows=0"
+  },
+  {
+    "name": "Banner accepts a real PNG",
+    "ok": true,
+    "detail": "/uploads/banners/612310531a5b497cb61f67b9ad6a2f24.png"
+  },
+  {
+    "name": "Stored PNG served with nosniff + image/png",
+    "ok": true,
+    "detail": "{\"s\":200,\"n\":\"nosniff\",\"c\":\"image/png\"}"
+  },
+  {
+    "name": "Banner accepts SVG but stores a sanitised copy",
+    "ok": true,
+    "detail": "/uploads/banners/99444f068e4e466d91060ebb19a3e354.svg"
+  },
+  {
+    "name": "Stored SVG on disk has no script / handlers / javascript:",
+    "ok": true,
+    "detail": "<?xml version=\"1.0\" encoding=\"utf-8\"?><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 10 10\"><rect width=\"5\" height"
+  },
+  {
+    "name": "SVG served with sandbox CSP + nosniff",
+    "ok": true,
+    "detail": "default-src 'none'; style-src 'unsafe-inline'; img-src data:; sandbox"
+  },
+  {
+    "name": "Category rejects MZ-as-png",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "Category accepts real PNG",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "Product rejects MZ-as-png main image",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "Product rejects fake PDF brochure",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "Product accepts real PNG + PDF",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "Activity cover rejects MZ-as-png",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "Activity cover accepts real PNG",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "Media library rejects MZ-as-png",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "Media library rejects script-bearing SVG with DOCTYPE",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "Media library accepts real PNG",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "Media library stores sanitised SVG",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "Media-library SVG on disk is sanitised",
+    "ok": true,
+    "detail": ""
+  }
+]

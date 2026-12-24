@@ -1,0 +1,47 @@
+[
+  {
+    "name": "Edit persisted (DB)",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "EN text on public home immediately",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "TH text on public home immediately",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "Inactive text no longer shown but page still renders (fallback)",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "Script in site text is not executed on public page",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "Duplicate key \"home.hero.title\" is rejected without server error",
+    "ok": true,
+    "detail": "status 200, rows 71->71"
+  },
+  {
+    "name": "Duplicate key \" home.hero.title \" is rejected without server error",
+    "ok": true,
+    "detail": "status 200, rows 71->71"
+  },
+  {
+    "name": "Duplicate key \"   \" is rejected without server error",
+    "ok": true,
+    "detail": "status 200, rows 71->71"
+  },
+  {
+    "name": "Original text restored",
+    "ok": true,
+    "detail": ""
+  }
+]

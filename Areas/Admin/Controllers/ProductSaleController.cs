@@ -11,7 +11,7 @@ namespace Needis.Web.Areas.Admin.Controllers;
 
 [Area("Admin")]
 [Authorize]
-[RequirePermission("About.View")]
+[RequirePermission("ProductSale.View")]
 public class ProductSaleController : Controller
 {
     private readonly AppDbContext _db;
@@ -54,6 +54,7 @@ public class ProductSaleController : Controller
     }
 
     [HttpGet]
+    [RequirePermission("ProductSale.Edit")]
     public async Task<IActionResult> Create()
     {
         ViewData["Title"] = "Add Product Sale";
@@ -62,6 +63,7 @@ public class ProductSaleController : Controller
     }
 
     [HttpPost, ValidateAntiForgeryToken]
+    [RequirePermission("ProductSale.Edit")]
     public async Task<IActionResult> Create(ProductSaleViewModel vm)
     {
         ViewData["Title"] = "Add Product Sale";
@@ -91,6 +93,7 @@ public class ProductSaleController : Controller
     }
 
     [HttpGet]
+    [RequirePermission("ProductSale.Edit")]
     public async Task<IActionResult> Edit(int id)
     {
         ViewData["Title"] = "Edit Product Sale";
@@ -113,6 +116,7 @@ public class ProductSaleController : Controller
     }
 
     [HttpPost, ValidateAntiForgeryToken]
+    [RequirePermission("ProductSale.Edit")]
     public async Task<IActionResult> Edit(int id, ProductSaleViewModel vm)
     {
         ViewData["Title"] = "Edit Product Sale";
@@ -142,6 +146,7 @@ public class ProductSaleController : Controller
     }
 
     [HttpPost, ValidateAntiForgeryToken]
+    [RequirePermission("ProductSale.Edit")]
     public async Task<IActionResult> Delete(int id)
     {
         var entity = await _db.ProductSales.FindAsync(id);

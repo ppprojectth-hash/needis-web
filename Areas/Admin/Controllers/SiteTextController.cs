@@ -78,9 +78,14 @@ public class SiteTextController : Controller
     {
         ViewData["Title"] = "Add Website Text";
         vm.IsNew = true;
+        // Normalise first: the stored key is trimmed and the unique index is on the stored value.
+        vm.Key  = (vm.Key  ?? string.Empty).Trim();
+        vm.Page = (vm.Page ?? string.Empty).Trim();
 
-        if (await _db.SiteTexts.AsNoTracking().AnyAsync(t => t.Key == vm.Key))
-            ModelState.AddModelError(nameof(vm.Key), "This key already exists.");
+        if (vm.Page.Length == 0) ModelState.AddModelError(nameof(vm.Page), "Page is required.");
+        if (vm.Key.Length == 0) ModelState.AddModelError(nameof(vm.Key), "Key is required.");
+        else if (await _db.SiteTexts.AsNoTracking().AnyAsync(t => t.Key.ToLower() == vm.Key.ToLower()))
+            ModelState.AddModelError(nameof(vm.Key), "This key already exists (keys are unique regardless of upper/lower case).");
 
         if (!ModelState.IsValid) return View(vm);
 
@@ -99,13 +104,24 @@ public class SiteTextController : Controller
             CreatedAtUtc = DateTime.UtcNow,
             CreatedBy    = CurrentUser,
         });
-        await _db.SaveChangesAsync();
+        try
+        {
+            await _db.SaveChangesAsync();
+        }
+        catch (DbUpdateException ex) when (ex.InnerException is Npgsql.PostgresException { SqlState: "23505" })
+        {
+            // Two admins created the same key at the same moment; the unique index decided. Report it like any duplicate.
+            _db.ChangeTracker.Clear();
+            ModelState.AddModelError(nameof(vm.Key), "This key already exists.");
+            return View(vm);
+        }
 
         TempData["Success"] = "Website text added.";
         return RedirectToAction(nameof(Index));
     }
 
     [HttpGet]
+    [RequirePermission("SiteText.Edit")]
     public async Task<IActionResult> Edit(int id)
     {
         ViewData["Title"] = "Edit Website Text";

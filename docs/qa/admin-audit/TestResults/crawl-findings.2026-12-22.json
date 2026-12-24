@@ -1,0 +1,509 @@
+{
+ "adminPages": [
+  "/Admin",
+  "/Admin/Banner",
+  "/Admin/HomePopup",
+  "/Admin/Category",
+  "/Admin/Product",
+  "/Admin/ProductSale",
+  "/Admin/AboutSection",
+  "/Admin/AboutHistory",
+  "/Admin/AboutStatCard",
+  "/Admin/BrandPartner",
+  "/Admin/StaffProfile",
+  "/Admin/ServicePage",
+  "/Admin/Service",
+  "/Admin/ActivityPage",
+  "/Admin/Activity",
+  "/Admin/ActivityTag",
+  "/Admin/QuotationRequest",
+  "/Admin/ContactMessage",
+  "/Admin/EmailLog",
+  "/Admin/MediaLibrary",
+  "/Admin/MediaLibrary/Upload",
+  "/Admin/SeoSetting",
+  "/Admin/SeoRedirect",
+  "/Admin/Manual",
+  "/Admin/SiteText",
+  "/Admin/SiteSetting",
+  "/Admin/FooterContact",
+  "/Admin/UsageStatistic",
+  "/Admin/AdminUser",
+  "/Admin/AdminRole",
+  "/Admin/ContactMessage?status=New",
+  "/Admin/Banner/Create",
+  "/Admin/HomePopup/Create",
+  "/Admin/Category/Create",
+  "/Admin/Product/Create",
+  "/Admin/ProductSale/Create",
+  "/Admin/AboutSection/Create",
+  "/Admin/AboutSection/Items?sectionId=1",
+  "/Admin/AboutSection/Edit/1",
+  "/Admin/AboutSection/Items?sectionId=2",
+  "/Admin/AboutSection/Edit/2",
+  "/Admin/AboutHistory/Create",
+  "/Admin/AboutHistory/Edit/1",
+  "/Admin/AboutHistory/Edit/2",
+  "/Admin/AboutStatCard/Create",
+  "/Admin/AboutStatCard/Edit/1",
+  "/Admin/AboutStatCard/Edit/2",
+  "/Admin/BrandPartner/Create",
+  "/Admin/StaffProfile/Create",
+  "/Admin/ServicePage/Create",
+  "/Admin/ServicePage/Edit/1",
+  "/Admin/Service/Create",
+  "/Admin/ServiceDetailSection?serviceId=1",
+  "/Admin/ServiceContactCard?serviceId=1",
+  "/Admin/Service/Details/1",
+  "/Admin/Service/Edit/1",
+  "/Admin/ServiceDetailSection?serviceId=2",
+  "/Admin/ServiceContactCard?serviceId=2",
+  "/Admin/Service/Details/2",
+  "/Admin/Service/Edit/2",
+  "/Admin/ActivityPage/Create",
+  "/Admin/ActivityPage/Edit/1",
+  "/Admin/Activity/Create",
+  "/Admin/Activity/Edit/4",
+  "/Admin/Activity/ManageTags/4",
+  "/Admin/ActivityDetailBlock?activityId=4",
+  "/Admin/ActivityImage?activityId=4",
+  "/Admin/ActivityRelatedItem?activityId=4",
+  "/Admin/Activity/Edit/3",
+  "/Admin/Activity/ManageTags/3",
+  "/Admin/ActivityDetailBlock?activityId=3",
+  "/Admin/ActivityImage?activityId=3",
+  "/Admin/ActivityRelatedItem?activityId=3",
+  "/Admin/ActivityTag/Create",
+  "/Admin/ActivityTag/Edit/1",
+  "/Admin/ActivityTag/Edit/2",
+  "/Admin/ContactMessage?dateFrom=2026-11-22&dateTo=2026-12-22&status=New",
+  "/Admin/ContactMessage?dateFrom=2026-11-22&dateTo=2026-12-22&status=Read",
+  "/Admin/ContactMessage?dateFrom=2026-11-22&dateTo=2026-12-22&status=Replied",
+  "/Admin/ContactMessage?dateFrom=2026-11-22&dateTo=2026-12-22&status=Closed",
+  "/Admin/ContactMessage?dateFrom=2026-11-22&dateTo=2026-12-22&status=Spam",
+  "/Admin/ContactMessage?dateFrom=2026-11-22&dateTo=2026-12-22",
+  "/Admin/SeoSetting/Create",
+  "/Admin/SeoSetting/Edit/2",
+  "/Admin/SeoSetting/Edit/5",
+  "/Admin/SeoRedirect/Create",
+  "/Admin/Manual/Customer",
+  "/Admin/Manual/Admin",
+  "/Admin/Manual/Testing",
+  "/Admin/Manual/Deployment",
+  "/Admin/SiteText/Create",
+  "/Admin/SiteText/Edit/22",
+  "/Admin/SiteText/Edit/23",
+  "/Admin/AdminUser/Create",
+  "/Admin/AdminUser/Edit/1",
+  "/Admin/AdminUser/ChangePassword/1",
+  "/Admin/AdminUser/Edit/6",
+  "/Admin/AdminUser/ChangePassword/6",
+  "/Admin/AdminRole/Create",
+  "/Admin/AdminRole/Details/1",
+  "/Admin/AdminRole/Edit/1",
+  "/Admin/AdminRole/Permissions/1",
+  "/Admin/AdminRole/Clone/1",
+  "/Admin/AdminRole/Details/2",
+  "/Admin/AdminRole/Edit/2",
+  "/Admin/AdminRole/Permissions/2",
+  "/Admin/AdminRole/Clone/2",
+  "/Admin/AboutSection/CreateItem?sectionId=1",
+  "/Admin/AboutSection/CreateItem?sectionId=2",
+  "/Admin/ServiceDetailSection/Create?serviceId=1",
+  "/Admin/ServiceScopeItem?sectionId=1",
+  "/Admin/ServiceDetailSection/Edit/1",
+  "/Admin/ServiceScopeItem?sectionId=2",
+  "/Admin/ServiceDetailSection/Edit/2",
+  "/Admin/ServiceContactCard/Create?serviceId=1",
+  "/Admin/ServiceContactCard/Edit/1",
+  "/Admin/ServiceDetailSection/Create?serviceId=2",
+  "/Admin/ServiceContactCard/Create?serviceId=2",
+  "/Admin/Activity/Details/4",
+  "/Admin/ActivityDetailBlock/Create?activityId=4",
+  "/Admin/ActivityDetailBlock/Edit/8",
+  "/Admin/ActivityDetailBlock/Edit/9",
+  "/Admin/ActivityImage/Create?activityId=4",
+  "/Admin/ActivityRelatedItem/Create?activityId=4",
+  "/Admin/ActivityDetailBlock/Create?activityId=3",
+  "/Admin/ActivityImage/Create?activityId=3",
+  "/Admin/ActivityRelatedItem/Create?activityId=3",
+  "/Admin/ServiceScopeItem/Create?sectionId=1",
+  "/Admin/ServiceScopeItem/Create?sectionId=2",
+  "/Admin/ServiceScopeItem/Edit/1",
+  "/Admin/ServiceScopeItem/Edit/2"
+ ],
+ "findings": [
+  {
+   "vp": "desktop",
+   "url": "/Admin/SiteSetting",
+   "type": "broken-image",
+   "detail": "#"
+  },
+  {
+   "vp": "desktop",
+   "url": "/Admin/Banner/Create",
+   "type": "broken-image",
+   "detail": "#"
+  },
+  {
+   "vp": "desktop",
+   "url": "/Admin/HomePopup/Create",
+   "type": "broken-image",
+   "detail": "#"
+  },
+  {
+   "vp": "desktop",
+   "url": "/Admin/Category/Create",
+   "type": "broken-image",
+   "detail": "#"
+  },
+  {
+   "vp": "desktop",
+   "url": "/Admin/Product/Create",
+   "type": "broken-image",
+   "detail": "#"
+  },
+  {
+   "vp": "desktop",
+   "url": "/Admin/BrandPartner/Create",
+   "type": "broken-image",
+   "detail": "#"
+  },
+  {
+   "vp": "desktop",
+   "url": "/Admin/StaffProfile/Create",
+   "type": "broken-image",
+   "detail": "#"
+  },
+  {
+   "vp": "desktop",
+   "url": "/Admin/Service/Create",
+   "type": "broken-image",
+   "detail": "#"
+  },
+  {
+   "vp": "desktop",
+   "url": "/Admin/Service/Edit/1",
+   "type": "broken-image",
+   "detail": "#"
+  },
+  {
+   "vp": "desktop",
+   "url": "/Admin/Service/Edit/2",
+   "type": "broken-image",
+   "detail": "#"
+  },
+  {
+   "vp": "desktop",
+   "url": "/Admin/Activity/Create",
+   "type": "broken-image",
+   "detail": "#"
+  },
+  {
+   "vp": "desktop",
+   "url": "/Admin/Activity/Edit/4",
+   "type": "broken-image",
+   "detail": "#"
+  },
+  {
+   "vp": "desktop",
+   "url": "/Admin/Activity/Edit/3",
+   "type": "broken-image",
+   "detail": "#"
+  },
+  {
+   "vp": "desktop",
+   "url": "/Quotation",
+   "type": "status",
+   "detail": 404
+  },
+  {
+   "vp": "desktop",
+   "url": "/Quotation",
+   "type": "error",
+   "detail": "http 404: /Quotation"
+  },
+  {
+   "vp": "desktop",
+   "url": "/Quotation",
+   "type": "error",
+   "detail": "console: Failed to load resource: the server responded with a status of 404 (Not Found)"
+  },
+  {
+   "vp": "desktop",
+   "url": "/Privacy",
+   "type": "status",
+   "detail": 404
+  },
+  {
+   "vp": "desktop",
+   "url": "/Privacy",
+   "type": "error",
+   "detail": "http 404: /Privacy"
+  },
+  {
+   "vp": "desktop",
+   "url": "/Privacy",
+   "type": "error",
+   "detail": "console: Failed to load resource: the server responded with a status of 404 (Not Found)"
+  },
+  {
+   "vp": "tablet",
+   "url": "/Admin/SiteSetting",
+   "type": "broken-image",
+   "detail": "#"
+  },
+  {
+   "vp": "tablet",
+   "url": "/Admin/Banner/Create",
+   "type": "broken-image",
+   "detail": "#"
+  },
+  {
+   "vp": "tablet",
+   "url": "/Admin/HomePopup/Create",
+   "type": "broken-image",
+   "detail": "#"
+  },
+  {
+   "vp": "tablet",
+   "url": "/Admin/Category/Create",
+   "type": "broken-image",
+   "detail": "#"
+  },
+  {
+   "vp": "tablet",
+   "url": "/Admin/Product/Create",
+   "type": "broken-image",
+   "detail": "#"
+  },
+  {
+   "vp": "tablet",
+   "url": "/Admin/BrandPartner/Create",
+   "type": "broken-image",
+   "detail": "#"
+  },
+  {
+   "vp": "tablet",
+   "url": "/Admin/StaffProfile/Create",
+   "type": "broken-image",
+   "detail": "#"
+  },
+  {
+   "vp": "tablet",
+   "url": "/Admin/Service/Create",
+   "type": "broken-image",
+   "detail": "#"
+  },
+  {
+   "vp": "tablet",
+   "url": "/Admin/Service/Edit/1",
+   "type": "broken-image",
+   "detail": "#"
+  },
+  {
+   "vp": "tablet",
+   "url": "/Admin/Service/Edit/2",
+   "type": "broken-image",
+   "detail": "#"
+  },
+  {
+   "vp": "tablet",
+   "url": "/Admin/Activity/Create",
+   "type": "broken-image",
+   "detail": "#"
+  },
+  {
+   "vp": "tablet",
+   "url": "/Admin/Activity/Edit/4",
+   "type": "broken-image",
+   "detail": "#"
+  },
+  {
+   "vp": "tablet",
+   "url": "/Admin/Activity/Edit/3",
+   "type": "broken-image",
+   "detail": "#"
+  },
+  {
+   "vp": "tablet",
+   "url": "/Quotation",
+   "type": "status",
+   "detail": 404
+  },
+  {
+   "vp": "tablet",
+   "url": "/Quotation",
+   "type": "error",
+   "detail": "http 404: /Quotation"
+  },
+  {
+   "vp": "tablet",
+   "url": "/Quotation",
+   "type": "error",
+   "detail": "console: Failed to load resource: the server responded with a status of 404 (Not Found)"
+  },
+  {
+   "vp": "tablet",
+   "url": "/Privacy",
+   "type": "status",
+   "detail": 404
+  },
+  {
+   "vp": "tablet",
+   "url": "/Privacy",
+   "type": "error",
+   "detail": "http 404: /Privacy"
+  },
+  {
+   "vp": "tablet",
+   "url": "/Privacy",
+   "type": "error",
+   "detail": "console: Failed to load resource: the server responded with a status of 404 (Not Found)"
+  },
+  {
+   "vp": "mobile",
+   "url": "/Admin/Product",
+   "type": "h-overflow",
+   "detail": "52px"
+  },
+  {
+   "vp": "mobile",
+   "url": "/Admin/AboutSection",
+   "type": "h-overflow",
+   "detail": "5px"
+  },
+  {
+   "vp": "mobile",
+   "url": "/Admin/Service",
+   "type": "h-overflow",
+   "detail": "23px"
+  },
+  {
+   "vp": "mobile",
+   "url": "/Admin/SiteSetting",
+   "type": "broken-image",
+   "detail": "#"
+  },
+  {
+   "vp": "mobile",
+   "url": "/Admin/Banner/Create",
+   "type": "broken-image",
+   "detail": "#"
+  },
+  {
+   "vp": "mobile",
+   "url": "/Admin/HomePopup/Create",
+   "type": "broken-image",
+   "detail": "#"
+  },
+  {
+   "vp": "mobile",
+   "url": "/Admin/Category/Create",
+   "type": "broken-image",
+   "detail": "#"
+  },
+  {
+   "vp": "mobile",
+   "url": "/Admin/Product/Create",
+   "type": "broken-image",
+   "detail": "#"
+  },
+  {
+   "vp": "mobile",
+   "url": "/Admin/BrandPartner/Create",
+   "type": "broken-image",
+   "detail": "#"
+  },
+  {
+   "vp": "mobile",
+   "url": "/Admin/StaffProfile/Create",
+   "type": "broken-image",
+   "detail": "#"
+  },
+  {
+   "vp": "mobile",
+   "url": "/Admin/Service/Create",
+   "type": "broken-image",
+   "detail": "#"
+  },
+  {
+   "vp": "mobile",
+   "url": "/Admin/Service/Edit/1",
+   "type": "broken-image",
+   "detail": "#"
+  },
+  {
+   "vp": "mobile",
+   "url": "/Admin/Service/Edit/2",
+   "type": "broken-image",
+   "detail": "#"
+  },
+  {
+   "vp": "mobile",
+   "url": "/Admin/Activity/Create",
+   "type": "broken-image",
+   "detail": "#"
+  },
+  {
+   "vp": "mobile",
+   "url": "/Admin/Activity/Edit/4",
+   "type": "broken-image",
+   "detail": "#"
+  },
+  {
+   "vp": "mobile",
+   "url": "/Admin/Activity/Edit/3",
+   "type": "broken-image",
+   "detail": "#"
+  },
+  {
+   "vp": "mobile",
+   "url": "/Contact",
+   "type": "h-overflow",
+   "detail": "12px"
+  },
+  {
+   "vp": "mobile",
+   "url": "/Quotation",
+   "type": "status",
+   "detail": 404
+  },
+  {
+   "vp": "mobile",
+   "url": "/Quotation",
+   "type": "error",
+   "detail": "http 404: /Quotation"
+  },
+  {
+   "vp": "mobile",
+   "url": "/Quotation",
+   "type": "error",
+   "detail": "console: Failed to load resource: the server responded with a status of 404 (Not Found)"
+  },
+  {
+   "vp": "mobile",
+   "url": "/Privacy",
+   "type": "status",
+   "detail": 404
+  },
+  {
+   "vp": "mobile",
+   "url": "/Privacy",
+   "type": "error",
+   "detail": "http 404: /Privacy"
+  },
+  {
+   "vp": "mobile",
+   "url": "/Privacy",
+   "type": "error",
+   "detail": "console: Failed to load resource: the server responded with a status of 404 (Not Found)"
+  },
+  {
+   "vp": "mobile",
+   "url": "/sitemap.xml",
+   "type": "h-overflow",
+   "detail": "56px"
+  }
+ ]
+}

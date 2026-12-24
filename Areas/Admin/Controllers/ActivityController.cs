@@ -78,6 +78,7 @@ public class ActivityController : Controller
     // ── Create ───────────────────────────────────────────────────────────────
 
     [HttpGet]
+    [RequirePermission("Activity.Edit")]
     public IActionResult Create()
     {
         ViewData["Title"] = "Create Activity";
@@ -85,6 +86,7 @@ public class ActivityController : Controller
     }
 
     [HttpPost, ValidateAntiForgeryToken]
+    [RequirePermission("Activity.Edit")]
     public async Task<IActionResult> Create(ActivityViewModel vm)
     {
         ViewData["Title"] = "Create Activity";
@@ -159,6 +161,7 @@ public class ActivityController : Controller
     // ── Edit ─────────────────────────────────────────────────────────────────
 
     [HttpGet]
+    [RequirePermission("Activity.Edit")]
     public async Task<IActionResult> Edit(int id)
     {
         ViewData["Title"] = "Edit Activity";
@@ -196,6 +199,7 @@ public class ActivityController : Controller
     }
 
     [HttpPost, ValidateAntiForgeryToken]
+    [RequirePermission("Activity.Edit")]
     public async Task<IActionResult> Edit(int id, ActivityViewModel vm)
     {
         ViewData["Title"] = "Edit Activity";
@@ -305,6 +309,7 @@ public class ActivityController : Controller
     // ── ManageTags ────────────────────────────────────────────────────────────
 
     [HttpGet]
+    [RequirePermission("Activity.Edit")]
     public async Task<IActionResult> ManageTags(int id)
     {
         var activity = await _db.Activities.AsNoTracking()
@@ -340,6 +345,7 @@ public class ActivityController : Controller
     }
 
     [HttpPost, ValidateAntiForgeryToken]
+    [RequirePermission("Activity.Edit")]
     public async Task<IActionResult> UpdateTags(int id, int[] selectedTagIds, int? primaryTagId)
     {
         var activity = await _db.Activities.FindAsync(id);
@@ -383,6 +389,7 @@ public class ActivityController : Controller
     // ── Delete ───────────────────────────────────────────────────────────────
 
     [HttpPost, ValidateAntiForgeryToken]
+    [RequirePermission("Activity.Edit")]
     public async Task<IActionResult> Delete(int id)
     {
         var entity = await _db.Activities.FindAsync(id);

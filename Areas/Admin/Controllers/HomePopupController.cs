@@ -2,6 +2,7 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using Needis.Web.Data;
+using Needis.Web.Helpers;
 using Needis.Web.Models;
 using Needis.Web.Services.Features;
 using Needis.Web.ViewModels.Admin;
@@ -214,26 +215,8 @@ public class HomePopupController : Controller
 
     private async Task<(bool ok, string error, string path)> SaveImageAsync(IFormFile file, string subFolder = "")
     {
-        var ext = Path.GetExtension(file.FileName).ToLowerInvariant();
-        if (!AllowedImageExtensions.Contains(ext))
-            return (false, $"File type '{ext}' not allowed. Accepted: jpg, jpeg, png, webp, gif.", "");
-        if (file.Length > MaxImageSize)
-            return (false, "Image must not exceed 5 MB.", "");
-
-        var dir = string.IsNullOrEmpty(subFolder)
-            ? Path.Combine(_env.WebRootPath, "uploads", "home-popups")
-            : Path.Combine(_env.WebRootPath, "uploads", "home-popups", subFolder);
-        Directory.CreateDirectory(dir);
-
-        var fileName = $"{Guid.NewGuid()}{ext}";
-        await using var stream = new FileStream(Path.Combine(dir, fileName), FileMode.Create);
-        await file.CopyToAsync(stream);
-
-        var relativePath = string.IsNullOrEmpty(subFolder)
-            ? $"/uploads/home-popups/{fileName}"
-            : $"/uploads/home-popups/{subFolder}/{fileName}";
-
-        return (true, "", relativePath);
+        var folder = string.IsNullOrEmpty(subFolder) ? "uploads/home-popups" : $"uploads/home-popups/{subFolder}";
+        return await UploadSecurity.SaveAsync(file, UploadKind.Image, AllowedImageExtensions, MaxImageSize, _env.WebRootPath, folder, "Image");
     }
 
     private static HomePopupViewModel MapToViewModel(HomePopup p) => new()
