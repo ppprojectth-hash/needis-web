@@ -1,0 +1,89 @@
+# One-off verification of release commit 48d2b1e on Linux: Docker build, container start-up, SkiaSharp image decoding, upload endpoint.
+# Uses ONLY throw-away CI secrets/values. Never deploys. Never touches production.
+name: linux-verify
+on:
+  push:
+    branches: [ci/linux-verify-48d2b1e]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    services:
+      postgres:
+        image: postgres:16
+        env: { POSTGRES_PASSWORD: ci_only_pw, POSTGRES_DB: needis_ci }
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U postgres" --health-interval 5s --health-timeout 5s --health-retries 12
+    env:
+      TARGET: 48d2b1e4608be6009c854c038163cd01880a053f
+      PGPASSWORD: ci_only_pw
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 48d2b1e4608be6009c854c038163cd01880a053f
+      - name: Confirm commit under test
+        run: |
+          test "$(git rev-parse HEAD)" = "$TARGET" && echo "Testing $(git rev-parse HEAD)"
+          git ls-files | grep -E "OWNER_CREDENTIALS|\.env$|\.pfx$" && exit 1 || true
+      - name: Docker build (repository Dockerfile, unchanged)
+        run: docker build -t needis:ci .
+      - name: Apply migrations (idempotent script) to CI database
+        run: psql -h 127.0.0.1 -U postgres -d needis_ci -v ON_ERROR_STOP=1 -q -f docs/deployment/migrations-idempotent.sql
+      - name: Start container
+        run: |
+          docker run -d --name needis --network host \
+            -e ASPNETCORE_ENVIRONMENT=Production \
+            -e "ConnectionStrings__DefaultConnection=Host=127.0.0.1;Port=5432;Database=needis_ci;Username=postgres;Password=ci_only_pw" \
+            -e AdminSeed__Password=Ci_Only_Admin_1 \
+            needis:ci
+          for i in $(seq 1 40); do c=$(curl -s -o /dev/null -w "%{http_code}" http://127.0.0.1:10000/ || true); [ "$c" = 200 ] && break; sleep 3; done
+          echo "home=$c"; test "$c" = 200
+      - name: Public pages respond
+        run: |
+          for p in / "/?lang=th" /About /Product /Services /Activity /Contact /Admin/Account/Login; do
+            c=$(curl -s -o /dev/null -w "%{http_code}" "http://127.0.0.1:10000$p"); echo "$p $c"; test "$c" = 200
+          done
+      - name: Admin login and image uploads inside the container (SkiaSharp decode on Linux)
+        run: |
+          set -e
+          B=http://127.0.0.1:10000; J=cj
+          python3 - <<'PY'
+          import zlib, struct
+          def chunk(t,d): return struct.pack(">I",len(d))+t+d+struct.pack(">I",zlib.crc32(t+d)&0xffffffff)
+          w=h=16; raw=b"".join(b"\x00"+bytes([30,120,200])*w for _ in range(h))
+          png=b"\x89PNG\r\n\x1a\n"+chunk(b"IHDR",struct.pack(">IIBBBBB",w,h,8,2,0,0,0))+chunk(b"IDAT",zlib.compress(raw))+chunk(b"IEND",b"")
+          open("good.png","wb").write(png)
+          bad=bytearray(png); i=bad.index(b"IDAT")+6
+          for k in range(i,i+10): bad[k]^=0xFF
+          open("corrupt.png","wb").write(bytes(bad))
+          open("fake.png","w").write("MZ this is not an image")
+          open("evil.svg","w").write('<svg xmlns="http://www.w3.org/2000/svg" width="10" height="10"><script>alert(1)</script><rect width="10" height="10" onload="x()"/></svg>')
+          PY
+          tok() { grep -o 'name="__RequestVerificationToken"[^>]*value="[^"]*"' | head -1 | sed 's/.*value="//;s/"$//'; }
+          T=$(curl -s -c $J $B/Admin/Account/Login | tok); test -n "$T"
+          code=$(curl -s -b $J -c $J -o /dev/null -w "%{http_code}" -d "UsernameOrEmail=admin" --data-urlencode "Password=Ci_Only_Admin_1" -d "__RequestVerificationToken=$T" $B/Admin/Account/Login)
+          echo "login=$code"; test "$code" = 302
+          up() { T=$(curl -s -b $J -c $J $B/Admin/MediaLibrary/Upload | tok); curl -s -b $J -c $J -o /dev/null -w "%{http_code}" -F "File=@$1;type=$2" -F UsageType=General -F "__RequestVerificationToken=$T" $B/Admin/MediaLibrary/Upload; }
+          count() { psql -h 127.0.0.1 -U postgres -d needis_ci -Atc 'select count(*) from "MediaFiles"'; }
+          n0=$(count)
+          echo "good.png -> $(up good.png image/png)"; n1=$(count); echo "rows $n0 -> $n1"; test "$n1" -eq $((n0+1))
+          echo "corrupt.png -> $(up corrupt.png image/png)"; n2=$(count); echo "rows $n2"; test "$n2" -eq "$n1"
+          echo "fake.png -> $(up fake.png image/png)"; n3=$(count); test "$n3" -eq "$n1"
+          echo "evil.svg -> $(up evil.svg image/svg+xml)"; n4=$(count); echo "rows $n4"
+          docker exec needis sh -c 'ls -la /app/wwwroot/uploads/* | head -20'
+          f=$(docker exec needis sh -c 'ls /app/wwwroot/uploads/*/*.svg 2>/dev/null | head -1' || true)
+          if [ -n "$f" ]; then docker exec needis cat "$f" | tee svg_out.txt; ! grep -qi "<script\|onload" svg_out.txt; fi
+          echo "UPLOAD CHECKS OK"
+      - name: Container logs must not show native-library or unhandled errors
+        if: always()
+        run: |
+          docker logs needis 2>&1 | tail -60
+          ! docker logs needis 2>&1 | grep -E "DllNotFound|libSkiaSharp|Unable to load shared library|Unhandled exception"
+      - name: Native Linux unit tests for upload decoding
+        run: |
+          docker run --rm -v "$PWD":/src -w /src mcr.microsoft.com/dotnet/sdk:10.0 \
+            dotnet test tests/Needis.Web.Tests -nologo -v q --filter "FullyQualifiedName~UploadSecurityTests|FullyQualifiedName~RichTextStorageTests|FullyQualifiedName~UsageStatisticTests"
